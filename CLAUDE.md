@@ -89,7 +89,7 @@ Most of the web apps share this shape. Check the app's own `CLAUDE.md` for excep
 
 - **Frontend:** static HTML, plain CSS and vanilla JS. There is **no build step and no bundler**. Hosted on GitHub Pages from `main`.
 - **Local dev server:** none. Serve the folder statically with `npx serve .` (http://localhost:3000). Edison uses `python -m http.server 4173`. Pages call the **deployed** Edge Function, so local runs use live data.
-- **Running an app locally:** when the user asks to run, start or preview an app locally, start its dev server as a background task (use the app's own port if its `CLAUDE.md` names one), check that the URL responds, and then tell the user to open it in VS Code's centre window: `Ctrl+Shift+P` → **Simple Browser: Show** → paste the URL. Give the full URL, including the page (for example `http://localhost:3000/index.html`). Don't open an external browser.
+- **Running an app locally:** when the user asks to run, start or preview an app locally, start its dev server as a background task (use the app's own port if its `CLAUDE.md` names one), check that the URL responds, and then tell the user to open it in VS Code's Integrated Browser: Ctrl+click the localhost link (VS Code opens localhost links there), or `Ctrl+Shift+P` → **Open Integrated Browser** → paste the URL. Give the full URL, including the page (for example `http://localhost:3000/index.html`). Don't open an external browser. (The old **Simple Browser: Show** command is hidden in current VS Code.)
 - **JS layout:**
   - `assets/js/config/` holds the API URL. This is the only place to change it.
   - `assets/js/utils/` holds shared helpers.
