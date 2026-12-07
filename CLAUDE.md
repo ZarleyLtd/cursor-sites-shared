@@ -20,6 +20,7 @@ These apps used to be built with Cursor. The shared patterns are now Claude skil
 | PubliiCrossguns | CrossGuns Snooker League (GitHub repo `CrossGunsSnooker`) |
 | ierne-snooker | Snooker league; reference app for competitions, knockouts and accounts |
 | ierne-tennis | Tennis section: singles and doubles leagues, knockouts and ladders with set-by-set scores; forked from ierne-snooker |
+| Alex | Multi-club snooker and pool tournament app (`?club=`): clubs and accounts as in theGolfApp, competitions as in ierne-snooker |
 | FamilyTree | Family tree viewer/editor; reference app for contextual help and accounts |
 | Scrabble | Multiplayer Scrabble played through a shared link |
 | Splitify | AI bill-splitting app |
