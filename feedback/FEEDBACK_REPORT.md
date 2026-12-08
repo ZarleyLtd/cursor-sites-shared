@@ -77,7 +77,7 @@ Optional globals it uses when present: `WorkingIndicator`, `BriefMessage`.
 
 **Native modal dialogs.** An app whose dialogs are `<dialog>` elements opened with `showModal()` (Stomper) needs nothing extra: those sit in the browser's top layer and make the rest of the page inert, so while one is open the button and the report mount inside the topmost one, and they move back to `<body>` when it closes. Open `dialog` elements count as open dialogs in the report. If the app's Reports list is a dialog rather than a page, set `openReports()` and the "Your reports" link calls it.
 
-**Screenshots** are drawn from the DOM (no permission prompt): the visible viewport only, at 2× on phones, with sticky headers and sideways-scrolled boxes put back where they appear. Capture gives up after 8 s and the dialog opens without one ("You can attach a picture").
+**Screenshots** are drawn from the DOM (no permission prompt): the visible viewport only, at 2× on phones, with sticky headers and sideways-scrolled boxes put back where they appear. Copying the page is the slow part and grows with the whole DOM, so items wholly off screen (flex and grid items, and blocks whose inner margins can't reach their edges) are copied as empty boxes of the same size: Stomper's long chord strip and beat grid went from about 5 s to 1 s, with identical pictures. Open modal `<dialog>`s are drawn where they are, with a dimmed backdrop. Capture gives up after 8 s and the dialog opens without one ("You can attach a picture").
 
 ## Server
 

@@ -50,6 +50,7 @@ Global name: `WorkingIndicator` (not app-prefixed). The shared script also sets 
 2. Uses `aria-live="polite"` and `aria-busy`
 3. Keeps a pending count so overlapping calls share one overlay
 4. Hides with class `working-indicator--hidden` (legacy class `hidden` also works)
+5. When it shows while a native modal `<dialog>` is open (`showModal()`, as in Stomper), it mounts inside the topmost one: those sit in the browser's top layer, above anything in `<body>`, and make the rest of the page inert. Otherwise it stays in `<body>`.
 
 ## Styling
 
