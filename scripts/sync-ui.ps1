@@ -123,7 +123,7 @@ function Sync-Feedback {
     Write-Host "Synced feedback report -> $ProjectName"
 }
 
-$feedbackTargets = @('Alex')
+$feedbackTargets = @('Alex', 'Stomper')
 foreach ($name in $feedbackTargets) {
     Sync-Feedback -ProjectName $name
 }
