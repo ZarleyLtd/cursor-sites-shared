@@ -47,6 +47,7 @@ When the user names one of these patterns, use the matching skill. Each skill po
 | "Connect-style user account" | `user-account` | `cursor-sites-shared/account/USER_ACCOUNT.md` |
 | Shared Supabase database | `shared-supabase` | `cursor-sites-shared/supabase/SHARED_DATABASE.md` |
 | JP logo ("Created by" footer credit) | `jp-logo` | `cursor-sites-shared/jp-logo/JP_LOGO.md` |
+| Feedback reports (in-app bug and idea reports, review into a plan) | `feedback-report` (add to an app), `feedback-review` (review, build, close) | `cursor-sites-shared/feedback/FEEDBACK_REPORT.md` |
 
 Pick the pattern by situation:
 
@@ -72,6 +73,8 @@ The brief message, confirm dialog and working indicator code lives in `cursor-si
 3. Commit in each affected app repo.
 
 The JP logo is synced the same way from `cursor-sites-shared/jp-logo/`: the PNG and animated SVG go to `assets/icons/`, `jp-logo.js` to `assets/js/components/` and `jp-logo.css` to `assets/css/`.
+
+Feedback reports are synced from `cursor-sites-shared/feedback/`: `feedback-report.js` to `assets/js/components/`, `feedback-report.css` to `assets/css/` and `modern-screenshot.js` to `assets/js/vendor/`. Each app's own settings stay in its `assets/js/config/feedback-config.js`, which is not synced.
 
 The target list for each pattern is defined in the script. FamilyTree's sheet-based confirm is intentionally not synced. Contextual help, installable app and user account are specs only: copy from the reference app, nothing is synced.
 

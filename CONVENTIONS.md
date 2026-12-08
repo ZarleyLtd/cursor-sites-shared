@@ -12,8 +12,9 @@ Cross-project patterns shared by multiple repos under this folder. When asking a
 | Connect-style user account | `user-account` | [account/USER_ACCOUNT.md](account/USER_ACCOUNT.md) |
 | Shared Supabase database | `shared-supabase` | [supabase/SHARED_DATABASE.md](supabase/SHARED_DATABASE.md) |
 | JP logo (footer credit) | `jp-logo` | [jp-logo/JP_LOGO.md](jp-logo/JP_LOGO.md) |
+| Feedback reports | `feedback-report`, `feedback-review` | [feedback/FEEDBACK_REPORT.md](feedback/FEEDBACK_REPORT.md) |
 
-Synced UI code (edit under `ui/` or `jp-logo/`, then run `scripts/sync-ui.ps1`): brief message, confirm dialog (BGS), working indicator (Splitify), JP logo (Stomper). FamilyTree’s sheet-based confirm is not overwritten by sync until migrated.
+Synced UI code (edit under `ui/`, `jp-logo/` or `feedback/`, then run `scripts/sync-ui.ps1`): brief message, confirm dialog (BGS), working indicator (Splitify), JP logo (Stomper), feedback reports (Alex). FamilyTree’s sheet-based confirm is not overwritten by sync until migrated.
 
 ## Brief message
 
@@ -97,3 +98,14 @@ Promote to a full spec + skill when reuse is clear:
 - Client image compress (`image-compress.js` in many apps)
 - Admin Mode unlock (golf / snooker / crossguns / scrabble) — separate from user account
 - App shell / bottom sheet (`openSheet`) if enough apps share the interaction
+
+## Feedback reports
+
+A floating button (for the app's main admin at first) that sends a **bug** or **idea** with what the reporter was looking at: page, URL, open dialogs, page text, what is filled in (never passwords) and a screenshot. Reports go to the app's own schema; reporters follow them on a Reports page. In Claude Code, the `feedback-review` skill reviews new reports into `docs/plans/feedback-<date>.md`, builds the items and closes the plan, so the reporter sees each report done.
+
+- **Canonical spec:** [feedback/FEEDBACK_REPORT.md](feedback/FEEDBACK_REPORT.md)
+- **Canonical code:** `feedback-report.js`, `feedback-report.css`, `modern-screenshot.js` under [feedback/](feedback/) (synced); server template and reference under [feedback/server/](feedback/server/)
+- **Reference implementation:** Alex
+- **Skills:** `feedback-report` (add it to an app), `feedback-review` (review, build, close)
+
+Each app keeps its settings in its own `assets/js/config/feedback-config.js` (`FeedbackReportConfig`), never in the synced files.

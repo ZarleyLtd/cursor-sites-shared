@@ -20,6 +20,7 @@ Shared UI utilities and conventions used across CursorSites projects.
 | `account/USER_ACCOUNT.md` | Canonical spec for Connect-style user accounts (handle + invite). Not synced. |
 | `jp-logo/` | The JP logo footer credit: PNG, animated SVG, `jp-logo.js`, `jp-logo.css` (synced) and `JP_LOGO.md` (spec) |
 | `jp-logo/source/` | Generator for the logo animation, plus standalone SVG, GIF and WebP versions for sharing |
+| `feedback/` | In-app bug and idea reports: `feedback-report.js`, `feedback-report.css` and `modern-screenshot.js` (synced), `FEEDBACK_REPORT.md` (spec), and `server/` (table template and Alex's Edge Function module, for reference) |
 | `scripts/sync-ui.ps1` | Copy shared UI files into consuming projects |
 | `skills/` | Claude Code skills for each pattern |
 | `CLAUDE.md` | Shared rules for Claude Code across all CursorSites apps |
@@ -28,7 +29,7 @@ Shared UI utilities and conventions used across CursorSites projects.
 
 ## Usage
 
-1. Edit files under `ui/` (or `jp-logo/` for the JP logo).
+1. Edit files under `ui/` (or `jp-logo/` for the JP logo, `feedback/` for feedback reports).
 2. Run `.\scripts\sync-ui.ps1` from this directory.
 3. Commit changes in each affected project repo.
 

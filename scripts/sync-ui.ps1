@@ -99,4 +99,33 @@ foreach ($name in $jpLogoTargets) {
     Sync-JpLogo -ProjectName $name
 }
 
+# Feedback reports: report button, dialog and screenshot library (spec: feedback/FEEDBACK_REPORT.md).
+# Each app keeps its own settings in assets/js/config/feedback-config.js, which is not synced.
+function Sync-Feedback {
+    param([string]$ProjectName)
+    $project = Join-Path $sitesRoot $ProjectName
+    if (-not (Test-Path $project)) {
+        Write-Warning "Skipping missing project: $ProjectName"
+        return
+    }
+    $src = Join-Path $sharedRoot 'feedback'
+    $copies = @(
+        @{ From = 'feedback-report.js'; To = 'assets\js\components\feedback-report.js' },
+        @{ From = 'feedback-report.css'; To = 'assets\css\feedback-report.css' },
+        @{ From = 'modern-screenshot.js'; To = 'assets\js\vendor\modern-screenshot.js' }
+    )
+    foreach ($c in $copies) {
+        $dest = Join-Path $project $c.To
+        $dir = Split-Path -Parent $dest
+        if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+        Copy-Utf8File (Join-Path $src $c.From) $dest
+    }
+    Write-Host "Synced feedback report -> $ProjectName"
+}
+
+$feedbackTargets = @('Alex')
+foreach ($name in $feedbackTargets) {
+    Sync-Feedback -ProjectName $name
+}
+
 Write-Host 'Done.'
