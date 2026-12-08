@@ -69,7 +69,7 @@ var FeedbackReportConfig = {
 - `.feedback-dialog`: `--feedback-accent`; for the plain look also `--feedback-card-bg`, `--feedback-text`, `--feedback-muted`, `--feedback-line`, `--feedback-radius`
 - stacking: `--feedback-fab-z` (default 1100), `--feedback-dialog-z` (1150). The dialog sits above app dialogs (about 1000) and below a working indicator (1200) and contextual help (2300+).
 
-**Button.** 38 px, bottom left, 16 px in, positioned so that at the bottom of the page it lines up with a footer back-to-top button (38 px, 16 px from the right, centred in a 54 px footer). If the app's footer differs, adjust `bottom` in the app's stylesheet rather than the shared file.
+**Button.** Tapped, it presses in at once, then shows a spinning ring (`.is-busy`, `aria-busy`) until the report opens; the capture starts only after that is painted, and the button is never in the screenshot. 38 px, bottom left, 16 px in, positioned so that at the bottom of the page it lines up with a footer back-to-top button (38 px, 16 px from the right, centred in a 54 px footer). If the app's footer differs, adjust `bottom` in the app's stylesheet rather than the shared file.
 
 **Help keys** (contextual help catalog): `chrome.feedback` for the button; `feedback.kind`, `feedback.description`, `feedback.screenshot`, `feedback.attach`, `feedback.includeText`, `feedback.includeFields`, `feedback.details`, `feedback.send`, `feedback.yourReports` in the dialog.
 
