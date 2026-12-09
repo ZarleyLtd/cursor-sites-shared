@@ -43,6 +43,11 @@ Help copy may say “sign in” for clarity; chrome buttons should say **Connect
 1. **Guest OK** — Public/read views work without an account.
 2. **Credentials** — Handle + password; same account on any device.
 3. **Register** — Admin issues a one-time **invite / registration code**. User picks handle + password and links to the domain entity (e.g. player, contributor). The invite is single-use and may expire.
+   **Invite link** (optional; theGolfApp, Alex): the invite message carries a link with `?invite=<code>`. Opening it takes the code out of the address (`history.replaceState`), checks it (a preview call that needs no sign-in), then:
+   - **Guest** → Connect first (most people invited to a second society already have an account); connecting links that account. **Register new user** opens Register with the code filled in. (Alex opens Register first.)
+   - **Already connected** → a one-tap confirmation ("Link your account *nick* to *player* in *society*?") with **Not *nick*? Use another account**, which signs out and goes back to Connect. Never link silently: the phone may be shared, or the captain may be testing the link.
+   - Then a welcome message that stays until tapped, and on to that society's or club's home page.
+   - A used or expired code shows "ask for a new invite", unless the account is already in that society or club (the link opened again), when nothing is shown.
 4. **Forgot password** — Admin issues a one-time **reset code**. The original invite is **not** reused.
 5. **Chrome** — Header/nav chip:
    - Guest → **Connect**
