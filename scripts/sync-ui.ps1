@@ -49,20 +49,20 @@ function Sync-Pair {
 # Brief message
 $briefTargets = @(
     'theGolfApp', 'BGS', 'Splitify', 'theConfessional', 'Edison', 'FamilyTree',
-    'Scrabble', 'ierne-snooker', 'PubliiCrossguns', 'ierne-tennis', 'Stomper', 'Alex'
+    'Scrabble', 'ierne-snooker', 'PubliiCrossguns', 'ierne-tennis', 'Stomper', 'ZarleyBooks', 'Alex'
 )
 foreach ($name in $briefTargets) {
     Sync-Pair -ProjectName $name -JsName 'brief-message.js' -CssName 'brief-message.css'
 }
 
 # Confirm dialog — BGS only for now (FamilyTree still uses sheet-based ConfirmDialog.show(title, message, label, onYes))
-$confirmTargets = @('BGS', 'ierne-tennis', 'Alex')
+$confirmTargets = @('BGS', 'ierne-tennis', 'ZarleyBooks', 'Alex')
 foreach ($name in $confirmTargets) {
     Sync-Pair -ProjectName $name -JsName 'confirm-dialog.js' -CssName 'confirm-dialog.css'
 }
 
 # Working indicator — Splitify (keeps SplitifyWorking alias in shared JS)
-$workingTargets = @('Splitify', 'ierne-tennis', 'Edison', 'Alex', 'Stomper')
+$workingTargets = @('Splitify', 'ierne-tennis', 'Edison', 'ZarleyBooks', 'Alex', 'Stomper')
 foreach ($name in $workingTargets) {
     Sync-Pair -ProjectName $name -JsName 'working-indicator.js' -CssName 'working-indicator.css'
 }
@@ -93,7 +93,7 @@ function Sync-JpLogo {
 }
 
 $jpLogoTargets = @(
-    'Stomper', 'BGS', 'theGolfApp', 'ierne-snooker', 'ierne-tennis', 'PubliiCrossguns', 'FamilyTree', 'theConfessional', 'Alex'
+    'Stomper', 'BGS', 'theGolfApp', 'ierne-snooker', 'ierne-tennis', 'PubliiCrossguns', 'FamilyTree', 'theConfessional', 'ZarleyBooks', 'Alex'
 )
 foreach ($name in $jpLogoTargets) {
     Sync-JpLogo -ProjectName $name
