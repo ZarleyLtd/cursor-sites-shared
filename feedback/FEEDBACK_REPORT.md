@@ -92,6 +92,7 @@ Each app stores its own reports (shared Supabase project, the app's own schema; 
 | `listFeedback` | signed in: own reports; reviewer: all (`mine` for own) | `status` (or `all`), `before`, `limit` → `reports[]` (without context and page text), `counts` per status, `nextBefore`, `canReport`, `canReview` |
 | `getFeedback` | the reporter, the reviewer | `id` → `report` with `context`, `pageText` and `images[]: { url }` (signed, 1 hour) |
 | `setFeedbackStatus` | reviewer | `id, status`, optional `reviewNote` (for the reporter), `planRef`, `duplicateOf` (required for `duplicate`) |
+| `editFeedback` | reviewer; the reporter while *new* (otherwise 409) | `id`, optional `kind`, `description` (same limits as `submitFeedback`; a key left out keeps its value) → `report` as `getFeedback` returns it. Sets `updated_at`. |
 | `deleteFeedback` | reviewer; the reporter while *new* | `id`; deletes the pictures too |
 
 `mayReport()` on the server and `canReport()` in the config must agree. Start with the app's main admin only; widen later.
@@ -100,7 +101,7 @@ Store `context` as a JSON object (with postgres.js, `sql.json(obj)`; a pre-strin
 
 ## Reports page
 
-A page (Alex: `feedback.html`, `assets/js/pages/feedback.js`) listing reports newest first with a status filter and counts. Opening one shows the description, pictures, an "Open this page" link and what was captured. The reviewer gets a **Review** section: status and **Reply to the reporter**, plus a read-only **Plan item or fix** line that the review skill fills in. A reporter can delete their own report while it is *new*. Build it with the app's own page and dialog patterns; Alex is the reference.
+A page (Alex: `feedback.html`, `assets/js/pages/feedback.js`) listing reports newest first with a status filter and counts. Opening one shows the description, pictures, an "Open this page" link and what was captured. The reviewer gets a **Review** section: status and **Reply to the reporter**, plus a read-only **Plan item or fix** line that the review skill fills in. A reporter can delete their own report while it is *new*. An **Edit** button (help key `feedback.edit`), shown to the reporter while the report is *new* and to the reviewer always, turns the description into a textarea and the kind into a Bug/Idea switch, with Save and Cancel; Save calls `editFeedback`. Build it with the app's own page and dialog patterns; Alex is the reference.
 
 ## The app's CLAUDE.md
 

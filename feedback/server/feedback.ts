@@ -261,6 +261,27 @@ export async function setFeedbackStatus(sql: Sql, actor: Actor | null, data: Dat
   return { success: true, report: toReport(await loadReport(sql, id), false) };
 }
 
+/** Correct a report's kind or text: the reporter while it is new, the reviewer at any status. */
+export async function editFeedback(sql: Sql, actor: Actor | null, data: Data) {
+  const r = await loadReport(sql, uuidField(data, "id", "Report"));
+  const a = requireReader(actor, r);
+  if (!a.isAdmin && r.status !== "new") {
+    throw new ApiError("Only new reports can be edited by their reporter.", 409);
+  }
+  const kind = "kind" in data ? oneOf(data.kind, KINDS, "Kind") : r.kind;
+  const description = "description" in data ? str(data.description) : r.description;
+  if (!description) throw new ApiError("Describe the bug or idea");
+  if (description.length > MAX_DESCRIPTION) {
+    throw new ApiError(`The description is too long (${MAX_DESCRIPTION} characters at most)`);
+  }
+  await sql`
+    update alex.feedback_reports
+       set kind = ${kind}, description = ${description}, updated_at = now()
+     where id = ${r.id}`;
+  const images = await Promise.all(r.image_paths.map(async (p) => ({ url: await signedUrl(FEEDBACK_BUCKET, p) })));
+  return { success: true, report: { ...toReport(await loadReport(sql, r.id), true), images } };
+}
+
 export async function deleteFeedback(sql: Sql, actor: Actor | null, data: Data) {
   const r = await loadReport(sql, uuidField(data, "id", "Report"));
   const a = requireReader(actor, r);
