@@ -22,9 +22,9 @@ Skills: `feedback-report` adds this to an app; `feedback-review` reviews the rep
 | page | `body[data-page]` |
 | url | `location.href`, with secret parameters removed on the server (`invite`, `code`, `token`, `reset`, `sessiontoken`, `password`) |
 | appVersion | the newest service-worker cache name starting with the app's prefix (e.g. `alex-shell-v24`) |
-| context | flat object: `title`, `viewport`, `devicePixelRatio`, `scroll`, `installedApp`, `online`, `language`, `userAgent`, `reportedAt`, `dialogs` (open ones: title and class), `fields` (if ticked), `page` (extras from `FeedbackReport.addContext`), plus server additions such as the tenant's name |
+| context | flat object: `title`, `viewport`, `devicePixelRatio`, `scroll`, `installedApp`, `online`, `language`, `userAgent`, `reportedAt`, `dialogs` (open ones: title and class), `fields` (if ticked), `page` (extras from `FeedbackReport.addContext`), `marked` (what is under the reporter's marks on the screenshot, below), plus server additions such as the tenant's name |
 | pageText | `innerText` of the open dialogs and `main` (if ticked; ≤ 50,000 characters) |
-| images | up to 3 JPEGs: the automatic screenshot (if kept) and attached pictures, each compressed to about 100 KB |
+| images | up to 3 JPEGs: the automatic screenshot (if kept) and attached pictures, each compressed to about 100 KB. They may carry the reporter's marks (red pen), drawn into the picture |
 
 **Privacy rules** (enforced in the shared client code; keep them):
 
@@ -61,17 +61,20 @@ var FeedbackReportConfig = {
 };
 ```
 
-`FeedbackReport` (global): `open()` opens a report from code; `addContext(fn)` lets a page add state that isn't in its URL (`fn()` returns a small object, sent as `context.page`); `refresh()` re-checks `canReport`.
+`FeedbackReport` (global): `open()` opens a report from code; `addContext(fn)` lets a page add state that isn't in its URL (`fn()` returns a small object, sent as `context.page`); `refresh()` re-checks `canReport`; `markPicture(src, { color })` opens the mark view on a picture (a data URL or an image URL, fetched as a blob), drawing in `color` (default `--feedback-mark`), and resolves to the marked picture as a JPEG data URL, or `null` if nothing was drawn (the Reports page uses it).
 
 **Look.** Without `ui`, the dialog gets `.feedback-dialog--plain` and a neutral default look. To match the app, map its parts onto the app's own classes: `card, head, title, aside, body, hint, error, actions, field, label, input, button, primary, quiet, small` (Alex maps them onto its account dialog, `field` and `btn` classes). Theme variables, set in the app's stylesheet:
 
 - `.feedback-fab`: `--feedback-fab-bg`, `--feedback-fab-color`, `--feedback-fab-border`
 - `.feedback-dialog`: `--feedback-accent`; for the plain look also `--feedback-card-bg`, `--feedback-text`, `--feedback-muted`, `--feedback-line`, `--feedback-radius`
-- stacking: `--feedback-fab-z` (default 1100), `--feedback-dialog-z` (1150). The dialog sits above app dialogs (about 1000) and below a working indicator (1200) and contextual help (2300+).
+- `.feedback-mark` (mark view) and the thumbnails' pen: `--feedback-mark` (pen colour, default `#e11d48`; set it on `:root`)
+- stacking: `--feedback-fab-z` (default 1100), `--feedback-dialog-z` (1150), `--feedback-mark-z` (1160). The dialog sits above app dialogs (about 1000) and below a working indicator (1200) and contextual help (2300+).
 
 **Button.** Tapped, it presses in at once, then shows a spinning ring (`.is-busy`, `aria-busy`) until the report opens; the capture starts only after that is painted, and the button is never in the screenshot. 38 px, bottom left, 16 px in, positioned so that at the bottom of the page it lines up with a footer back-to-top button (38 px, 16 px from the right, centred in a 54 px footer). If the app's footer differs, adjust `bottom` in the app's stylesheet rather than the shared file.
 
-**Help keys** (contextual help catalog): `chrome.feedback` for the button; `feedback.kind`, `feedback.description`, `feedback.screenshot`, `feedback.attach`, `feedback.includeText`, `feedback.includeFields`, `feedback.details`, `feedback.send`, `feedback.yourReports` in the dialog.
+**Help keys** (contextual help catalog): `chrome.feedback` for the button; `feedback.kind`, `feedback.description`, `feedback.screenshot`, `feedback.attach`, `feedback.includeText`, `feedback.includeFields`, `feedback.details`, `feedback.send`, `feedback.yourReports` in the dialog; `feedback.mark` for the thumbnails and the mark view.
+
+**Marks.** Each thumbnail (the screenshot and attached pictures) has a pen in its corner. Tapping it opens the mark view above the report: the picture as large as fits, drawn on with a finger or the mouse (pointer events, `touch-action: none`, so the page doesn't scroll), with **Undo**, **Clear** and **Done**. Escape or a tap outside the picture works like Done, and closes only the mark view. The pen is about 0.6% of the picture's width (at least 4 px), so it survives compression. Each picture keeps its unmarked original and its strokes, so reopening it can still undo; the picture sent is the original with the strokes drawn in, compressed once. For the screenshot, Done also records what is under the centre of each stroke (report dialog hidden for the lookup, `document.elementsFromPoint`): `{ tag, id, classes, text, help, where }`, at most 10, sent as `context.marked` when the screenshot is included. Nothing is recorded if the page has scrolled or changed size since the capture, or for anything inside `[data-feedback-skip]`. Attached pictures don't line up with the page, so their marks have no `marked` entries.
 
 Optional globals it uses when present: `WorkingIndicator`, `BriefMessage`.
 
@@ -92,7 +95,7 @@ Each app stores its own reports (shared Supabase project, the app's own schema; 
 | `listFeedback` | signed in: own reports; reviewer: all (`mine` for own) | `status` (or `all`), `before`, `limit` → `reports[]` (without context and page text), `counts` per status, `nextBefore`, `canReport`, `canReview` |
 | `getFeedback` | the reporter, the reviewer | `id` → `report` with `context`, `pageText` and `images[]: { url }` (signed, 1 hour) |
 | `setFeedbackStatus` | reviewer | `id, status`, optional `reviewNote` (for the reporter), `planRef`, `duplicateOf` (required for `duplicate`) |
-| `editFeedback` | reviewer; the reporter while *new* (otherwise 409) | `id`, optional `kind`, `description` (same limits as `submitFeedback`; a key left out keeps its value) → `report` as `getFeedback` returns it. Sets `updated_at`. |
+| `editFeedback` | reviewer; the reporter while *new* (otherwise 409) | `id`, optional `kind`, `description` (same limits as `submitFeedback`; a key left out keeps its value), `images[]: { index, base64, mimeType }` (replaces the stored picture at that 0-based position, overwriting `<reportId>/<n>.jpg`; ≤ 1 MB each) → `report` as `getFeedback` returns it. Sets `updated_at`. |
 | `deleteFeedback` | reviewer; the reporter while *new* | `id`; deletes the pictures too |
 
 `mayReport()` on the server and `canReport()` in the config must agree. Start with the app's main admin only; widen later.
@@ -101,7 +104,7 @@ Store `context` as a JSON object (with postgres.js, `sql.json(obj)`; a pre-strin
 
 ## Reports page
 
-A page (Alex: `feedback.html`, `assets/js/pages/feedback.js`) listing reports newest first with a status filter and counts. Opening one shows the description, pictures, an "Open this page" link and what was captured. The reviewer gets a **Review** section: status and **Reply to the reporter**, plus a read-only **Plan item or fix** line that the review skill fills in. A reporter can delete their own report while it is *new*. An **Edit** button (help key `feedback.edit`), shown to the reporter while the report is *new* and to the reviewer always, turns the description into a textarea and the kind into a Bug/Idea switch, with Save and Cancel; Save calls `editFeedback`. Build it with the app's own page and dialog patterns; Alex is the reference.
+A page (Alex: `feedback.html`, `assets/js/pages/feedback.js`) listing reports newest first with a status filter and counts. Opening one shows the description, pictures, an "Open this page" link and what was captured. The reviewer gets a **Review** section: status and **Reply to the reporter**, plus a read-only **Plan item or fix** line that the review skill fills in. A reporter can delete their own report while it is *new*. For whoever may change the report (the reporter while it is *new*, the reviewer always) it opens ready to edit: the kind is a Bug/Idea switch and the description a textarea (help key `feedback.edit`), and the dialog's own Save and Cancel apply. There is no separate Edit button. Each picture also gets two small pen buttons, yellow and red (help key `feedback.markSent`), each opening `FeedbackReport.markPicture` with that pen colour; Done shows the marked picture in place, and Save sends it in `editFeedback`'s `images` (the unmarked original isn't kept). Save calls `editFeedback` when the kind, text or pictures changed, then, for the reviewer, `setFeedbackStatus`. Build it with the app's own page and dialog patterns; Alex is the reference.
 
 ## The app's CLAUDE.md
 

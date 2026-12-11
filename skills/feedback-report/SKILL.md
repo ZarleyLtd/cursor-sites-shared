@@ -19,7 +19,7 @@ Do these in order, and check each with the user where it involves a choice (who 
 6. **Load it on every page:** the CSS in the head; `feedback-config.js` after the app's config and before `feedback-report.js`; `feedback-report.js` with the other components. Use the app's component or sync mechanism if it has one.
 7. **Theme it** in the app's stylesheet: `--feedback-fab-bg`, `--feedback-fab-color`, `--feedback-fab-border` on `.feedback-fab`; `--feedback-accent` on `.feedback-dialog`. Line the button up with the footer's back-to-top button (adjust `bottom` in the app's stylesheet if its footer isn't 54 px).
 8. **Reports page.** Build `feedback.html` and its page script with the app's own patterns, following the spec's *Reports page* (Alex: `feedback.html`, `assets/js/pages/feedback.js`). Add it to the menu for whoever may report or review.
-9. **Help.** If the app has contextual help, add the spec's help keys and a page entry.
+9. **Help.** If the app has contextual help, add the spec's help keys (including `feedback.mark` for drawing on pictures, and `feedback.edit` and `feedback.markSent` on the Reports page) and a page entry.
 10. **Installable app.** Add the new files to the `sw.js` shell list and bump the cache name.
 11. **Docs.** In the app's `CLAUDE.md`, add a **Feedback reports** section with what the `feedback-review` skill needs (table, project ref, bucket, tenant join, page-to-file map, who may report). Update `PROJECT_MAP.md`. Add `.feedback/` to `.gitignore`.
 12. **Test.** On a phone: the button shows only for reporters, a screenshot matches the screen (including a sideways-scrolled area and the sticky header), a report sends, appears on the Reports page, and its pictures open.

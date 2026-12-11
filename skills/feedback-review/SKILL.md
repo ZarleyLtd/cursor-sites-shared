@@ -51,7 +51,7 @@ from <schema>.feedback_reports where status = 'planned' order by created_at;
 
 If there are no new reports, say so and stop. If page text matters and was cut at 4000 characters, fetch more with `substr(page_text, …)`.
 
-`context` is a flat object: `title`, `viewport`, `devicePixelRatio`, `scroll`, `installedApp`, `online`, `language`, `userAgent`, `reportedAt`, `dialogs` (open ones: title and class), `fields` (what was filled in: `label`, `value`, `where`), `page` (extras the page added) and whatever the server adds (Alex: `clubName`, or `requestedClubId` for an unknown club). Another report's page text from the same tenant can be useful evidence too.
+`context` is a flat object: `title`, `viewport`, `devicePixelRatio`, `scroll`, `installedApp`, `online`, `language`, `userAgent`, `reportedAt`, `dialogs` (open ones: title and class), `fields` (what was filled in: `label`, `value`, `where`), `page` (extras the page added), `marked` (what is under the reporter's marks on the screenshot: `tag`, `id`, `classes`, `text`, `help`, `where`) and whatever the server adds (Alex: `clubName`, or `requestedClubId` for an unknown club). Another report's page text from the same tenant can be useful evidence too.
 
 ### 2. Pull the pictures
 
@@ -62,7 +62,7 @@ mkdir -p "./.feedback/<id>"
 MSYS_NO_PATHCONV=1 supabase storage cp "ss:///<bucket>/<path>" "./.feedback/<path>" --experimental
 ```
 
-Use the path exactly as stored, after checking it has the shape `<uuid>/<n>.jpg`, and a relative destination (the CLI doesn't create folders, hence `mkdir`). `.feedback/` must be in the app's `.gitignore`; add it if not. Look at each picture with the Read tool. Picture 1 is usually the automatic screenshot; later ones were attached.
+Use the path exactly as stored, after checking it has the shape `<uuid>/<n>.jpg`, and a relative destination (the CLI doesn't create folders, hence `mkdir`). `.feedback/` must be in the app's `.gitignore`; add it if not. Look at each picture with the Read tool. Picture 1 is usually the automatic screenshot; later ones were attached. Red pen marks were drawn by the reporter and point at what the report is about. For the screenshot, `context.marked` names the elements under those marks: start step 3 there.
 
 ### 3. Investigate each report
 
