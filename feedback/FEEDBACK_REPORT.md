@@ -68,7 +68,7 @@ var FeedbackReportConfig = {
 - `.feedback-fab`: `--feedback-fab-bg`, `--feedback-fab-color`, `--feedback-fab-border`
 - `.feedback-dialog`: `--feedback-accent`; for the plain look also `--feedback-card-bg`, `--feedback-text`, `--feedback-muted`, `--feedback-line`, `--feedback-radius`
 - `.feedback-mark` (mark view) and the thumbnails' pen: `--feedback-mark` (pen colour, default `#e11d48`; set it on `:root`)
-- stacking: `--feedback-fab-z` (default 1100), `--feedback-dialog-z` (1150), `--feedback-mark-z` (1160). The dialog sits above app dialogs (about 1000) and below a working indicator (1200) and contextual help (2300+).
+- stacking: `--feedback-fab-z` (default 1100), `--feedback-dialog-z` (1150), `--feedback-mark-z` (1160; when it opens, the mark view also goes 10 above the report dialog and any open app dialog, so an app that raises `--feedback-dialog-z` needn't change it). The dialog sits above app dialogs (about 1000) and below a working indicator (1200) and contextual help (2300+).
 
 **Button.** Tapped, it presses in at once, then shows a spinning ring (`.is-busy`, `aria-busy`) until the report opens; the capture starts only after that is painted, and the button is never in the screenshot. 38 px, bottom left, 16 px in, positioned so that at the bottom of the page it lines up with a footer back-to-top button (38 px, 16 px from the right, centred in a 54 px footer). If the app's footer differs, adjust `bottom` in the app's stylesheet rather than the shared file.
 
