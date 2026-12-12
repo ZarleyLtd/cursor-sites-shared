@@ -57,7 +57,7 @@ You can change the theme of each app with CSS variables: `--brief-msg-radius` (`
 ## Changing the shared code
 
 1. Edit the canonical files in `cursor-sites-shared/ui/`. Never edit the app copies.
-2. Run `sync-ui.ps1`. It currently copies to theGolfApp, BGS, Splitify, theConfessional, Edison, FamilyTree, Scrabble, ierne-snooker and PubliiCrossguns.
+2. Run `sync-ui.ps1`. It currently copies to theGolfApp, BGS, Splitify, theConfessional, Edison, FamilyTree, Scrabble, ierne-snooker and CrossGunsSnooker.
 3. Commit in each affected app repo. In Splitify, also bump the asset cache version.
 
 ## Full spec

@@ -10,7 +10,7 @@ This is a product/UX and client-session convention. Backend endpoints, schema, a
 |-----|----------------|
 | **FamilyTree** | Connect / Register / Reset in `assets/js/components/shell.js`; session in `assets/js/utils/tree-access.js` (`sessionToken` + contributor “me”) |
 | **ierne-snooker** | `assets/js/utils/player-session.js` (Connect / Register / Reset dialogs, `whoAmI`, nav chip) |
-| **PubliiCrossguns** | Same player-session shape as ierne-snooker |
+| **CrossGunsSnooker** | Same player-session shape as ierne-snooker |
 
 Say **“Connect-style user account”** or **“user account pattern”** to mean: follow this spec.
 

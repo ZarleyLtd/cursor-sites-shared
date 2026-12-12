@@ -49,7 +49,7 @@ function Sync-Pair {
 # Brief message
 $briefTargets = @(
     'theGolfApp', 'BGS', 'Splitify', 'theConfessional', 'Edison', 'FamilyTree',
-    'Scrabble', 'ierne-snooker', 'PubliiCrossguns', 'ierne-tennis', 'Stomper', 'ZarleyBooks', 'Alex'
+    'Scrabble', 'ierne-snooker', 'CrossGunsSnooker', 'ierne-tennis', 'Stomper', 'ZarleyBooks', 'Alex'
 )
 foreach ($name in $briefTargets) {
     Sync-Pair -ProjectName $name -JsName 'brief-message.js' -CssName 'brief-message.css'
@@ -93,7 +93,7 @@ function Sync-JpLogo {
 }
 
 $jpLogoTargets = @(
-    'Stomper', 'BGS', 'theGolfApp', 'ierne-snooker', 'ierne-tennis', 'PubliiCrossguns', 'FamilyTree', 'theConfessional', 'ZarleyBooks', 'Alex'
+    'Stomper', 'BGS', 'theGolfApp', 'ierne-snooker', 'ierne-tennis', 'CrossGunsSnooker', 'FamilyTree', 'theConfessional', 'ZarleyBooks', 'Alex'
 )
 foreach ($name in $jpLogoTargets) {
     Sync-JpLogo -ProjectName $name

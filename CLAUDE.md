@@ -9,7 +9,7 @@ These apps used to be built with Cursor. The shared patterns are now Claude skil
 - The canonical copy is `cursor-sites-shared/CLAUDE.md` in the public repo **ZarleyLtd/cursor-sites-shared**. `C:\CursorSites\CLAUDE.md` only imports it. Edit the repo copy, then commit and push, because Edison's cloud agent reads the pushed version.
 - The skills live in `cursor-sites-shared/skills/`. Each `~/.claude/skills/<name>` folder on the owner's PC is a directory junction into that folder.
 - Paths such as `cursor-sites-shared/ui/...` or `FamilyTree/assets/...` in this file and the skills are relative to the **CursorSites root**: the folder that holds every app (`C:\CursorSites` locally, `..` from inside an app).
-- **Edison cloud runs:** when an Edison ticket runs Claude in GitHub Actions, the workflow rebuilds this layout. The app is checked out with `cursor-sites-shared`, FamilyTree, ierne-snooker, Edison and PubliiCrossguns beside it, this file is copied to the parent folder, and the skills are installed. Other apps are not there. In those runs, change and commit only the app being worked on. If the ticket needs a change to shared code, say so in the summary instead.
+- **Edison cloud runs:** when an Edison ticket runs Claude in GitHub Actions, the workflow rebuilds this layout. The app is checked out with `cursor-sites-shared`, FamilyTree, ierne-snooker, Edison and CrossGunsSnooker beside it, this file is copied to the parent folder, and the skills are installed. Other apps are not there. In those runs, change and commit only the app being worked on. If the ticket needs a change to shared code, say so in the summary instead.
 
 ## Apps
 
@@ -17,7 +17,7 @@ These apps used to be built with Cursor. The shared patterns are now Claude skil
 |---|---|
 | BGS | Golf society site (society `botanic`); uses theGolfApp's tables |
 | theGolfApp | Multi-tenant golf society app (`?societyId=`) |
-| PubliiCrossguns | CrossGuns Snooker League (GitHub repo `CrossGunsSnooker`) |
+| CrossGunsSnooker | CrossGuns Snooker League |
 | ierne-snooker | Snooker league; reference app for competitions, knockouts and accounts |
 | ierne-tennis | Tennis section: singles and doubles leagues, knockouts and ladders with set-by-set scores; forked from ierne-snooker |
 | Alex | Multi-club snooker and pool tournament app (`?club=`): clubs and accounts as in theGolfApp, competitions as in ierne-snooker |

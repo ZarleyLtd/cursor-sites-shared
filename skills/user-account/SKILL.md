@@ -14,7 +14,7 @@ This document covers product, UX and client-session conventions only. Backend en
 Copy their shape and retarget the API and storage keys:
 
 - **FamilyTree:** `assets/js/components/shell.js` (Connect / Register / Reset) and `assets/js/utils/tree-access.js` (the `sessionToken` and the contributor "me").
-- **ierne-snooker** and **PubliiCrossguns:** `assets/js/utils/player-session.js` (the dialogs, `whoAmI` and the nav chip).
+- **ierne-snooker** and **CrossGunsSnooker:** `assets/js/utils/player-session.js` (the dialogs, `whoAmI` and the nav chip).
 
 ## Vocabulary
 

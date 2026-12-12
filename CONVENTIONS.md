@@ -68,7 +68,7 @@ Copy the manifest, icons, and service worker into the project. Nothing in this p
 Handle + password **Connect**, guest-readable by default, one-time registration invite and admin reset codes. Same vocabulary as FamilyTree and the snooker apps.
 
 - **Canonical spec:** [account/USER_ACCOUNT.md](account/USER_ACCOUNT.md)
-- **References:** FamilyTree shell + `tree-access.js`; ierne-snooker / PubliiCrossguns `player-session.js`
+- **References:** FamilyTree shell + `tree-access.js`; ierne-snooker / CrossGunsSnooker `player-session.js`
 - **Skill:** `user-account`
 
 Not synced. Distinct from site-wide **Admin Mode** unlock.

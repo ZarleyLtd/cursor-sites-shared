@@ -14,7 +14,7 @@ Edison is the reference implementation. In `Edison`, look at:
 - the `<head>` links on each page
 - the service worker registration in `assets/js/main.js`
 
-FamilyTree and PubliiCrossguns also implement this pattern.
+FamilyTree and CrossGunsSnooker also implement this pattern.
 
 ## Add these
 
