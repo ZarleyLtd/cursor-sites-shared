@@ -4,7 +4,7 @@ Plan for a change to the shared feedback report pattern (`feedback/`). Item 1 co
 
 **Build order (11 Dec 2026):** the shared code first, then Alex, then (after review) theGolfApp, BGS and Stomper. Ierne Snooker and FamilyTree also have the pattern and get it later.
 
-**Progress:** items 1-3 built in the shared code and in Alex (Alex `53ef1b7`, 11 Dec 2026). Still to port: theGolfApp, BGS, Stomper, then Ierne Snooker and FamilyTree.
+**Progress:** done. Items 1-3 are built in the shared code and in every app with the pattern: Alex (`53ef1b7`, `0c5412a`), theGolfApp (`35d26ce`), BGS (`b042c59`), Stomper (`bf357e9`), Ierne Snooker (`28727b6`) and FamilyTree (12 Dec 2026).
 
 | Item | Report | Kind | Size |
 |---|---|---|---|
