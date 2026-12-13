@@ -17,7 +17,7 @@ Shared UI utilities and conventions used across CursorSites projects.
 | `ui/WORKING_INDICATOR.md` | Canonical spec for the working indicator pattern |
 | `ui/CONTEXTUAL_HELP.md` | Canonical spec for click-to-target contextual help (**?** then tap a control). Reference code stays in FamilyTree; it is not synced. |
 | `installable-app/INSTALLABLE_APP.md` | Canonical spec for an Edison-style installable app (home-screen icon) |
-| `account/USER_ACCOUNT.md` | Canonical spec for Connect-style user accounts (handle + invite). Not synced. |
+| `account/USER_ACCOUNT.md` | Canonical spec for Connect-style user accounts (handle + invite), including how invites and reset codes are sent (Alex is the reference). Not synced. |
 | `jp-logo/` | The JP logo footer credit: PNG, animated SVG, `jp-logo.js`, `jp-logo.css` (synced) and `JP_LOGO.md` (spec) |
 | `jp-logo/source/` | Generator for the logo animation, plus standalone SVG, GIF and WebP versions for sharing |
 | `feedback/` | In-app bug and idea reports: `feedback-report.js`, `feedback-report.css` and `modern-screenshot.js` (synced), `FEEDBACK_REPORT.md` (spec), and `server/` (table template and Alex's Edge Function module, for reference) |

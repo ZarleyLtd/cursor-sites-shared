@@ -65,7 +65,7 @@ Copy the manifest, icons, and service worker into the project. Nothing in this p
 
 ## Connect-style user account
 
-Handle + password **Connect**, guest-readable by default, one-time registration invite and admin reset codes. Same vocabulary as FamilyTree and the snooker apps.
+Handle + password **Connect**, guest-readable by default, one-time registration invite and admin reset codes. Same vocabulary as FamilyTree and the snooker apps. Invites and reset codes are sent as one Share message with a link that fills in the form (Alex is the reference).
 
 - **Canonical spec:** [account/USER_ACCOUNT.md](account/USER_ACCOUNT.md)
 - **References:** FamilyTree shell + `tree-access.js`; ierne-snooker / CrossGunsSnooker `player-session.js`

@@ -11,6 +11,7 @@ This is a product/UX and client-session convention. Backend endpoints, schema, a
 | **FamilyTree** | Connect / Register / Reset in `assets/js/components/shell.js`; session in `assets/js/utils/tree-access.js` (`sessionToken` + contributor “me”) |
 | **ierne-snooker** | `assets/js/utils/player-session.js` (Connect / Register / Reset dialogs, `whoAmI`, nav chip) |
 | **CrossGunsSnooker** | Same player-session shape as ierne-snooker |
+| **Alex** | Reference for [sending invites and reset codes](#sending-invites-and-reset-codes): `assets/js/components/code-dialog.js` (the code dialog, links and messages) and `assets/js/utils/account-session.js` (`openCodeFromLink`, `wireInvitePreview`, `openRegister`, `openReset`, `openJoinClub`) |
 
 Say **“Connect-style user account”** or **“user account pattern”** to mean: follow this spec.
 
@@ -55,6 +56,93 @@ Help copy may say “sign in” for clarity; chrome buttons should say **Connect
 6. **Client session** — Store session token + account summary in `localStorage`. On load, restore with `whoAmI` (or equivalent). Clear local state on expire, disable, or sign out.
 7. **Change events** — Dispatch a named `CustomEvent` when session changes so nav and admin chrome can refresh.
 
+## Sending invites and reset codes
+
+How an admin hands a fresh invite or reset code to someone else, so the person can act on it from one message without help. Alex is the reference implementation (see the table above). Nothing is synced: each app's dialogs and globals differ, so copy Alex's shape and retarget it.
+
+### The code dialog
+
+Shown once, right after the server makes the code (Alex: `CodeDialog.show`).
+
+- A title that names the person or what the code is for (Alex: "Reset code for *karl*"), and a one-line intro.
+- The **code in a large box**, easy to read aloud.
+- **Share** (primary): sends the whole message (below) through the phone's share sheet, `navigator.share({ text })`, with the link inside the text so the message stays in one piece. Label it **Share invite** or **Share code**. Where there is no share sheet (desktop, or not a secure context), the button says **Copy message** and copies the message instead. Closing the share sheet (`AbortError`) does nothing; any other failure falls back to copying.
+- **Copy code**.
+- When there is a link: "Link (fills in the code):", the link in a read-only field, and **Copy link**.
+- The expiry and the warning: "Works once, until *date time*. It is shown only now: if it is lost, make a new one."
+- One button to close it: **Done**.
+- Copy feedback is a [brief message](../ui/BRIEF_MESSAGE.md) next to the button ("Copied", "Message copied", or "Select it and copy" where the clipboard is unavailable).
+
+Before making a reset code, a [confirm dialog](../ui/CONFIRM_DIALOG.md) says what will happen ("You send them a link that opens Reset password with their nickname and the code filled in… It works for 24 hours.").
+
+### The message
+
+One self-contained text the person can follow with no other help. It says:
+
+1. the app's name and what it is, who the message is for and what they are invited to ("join *club* as the player *Karl*");
+2. numbered steps, starting with the link;
+3. a fallback with the code, for when the link doesn't fill it in;
+4. for invites in multi-tenant apps, a line for people who already have an account;
+5. when the code stops working.
+
+**Invite template.** Placeholders: `{App}` the app's name; `{about}` what the app is; `{what}` what they are invited to, e.g. "join Crossguns Pool Club as the player Karl" or "join Crossguns Pool Club as a club admin"; `{handle-word}` the app's word for handle (Alex: "nickname"); `{register-link}` the text of the Connect form's link to Register; `{link}`, `{code}`, `{expiry}` the date and time the code expires.
+
+```text
+You're invited to {what} on {App}, {about}.
+
+1. Open this link: {link}
+2. Choose a {handle-word} and a password, then tap Register.
+
+If the invite code isn't filled in for you, tap Connect, then "{register-link}", and enter: {code}
+
+Already have an {App} account? Connect first, then open the link again and tap Join.
+
+The code works once, until {expiry}.
+```
+
+Leave out the "Already have…" paragraph in an app with one tenant, where an existing account has nothing to join.
+
+**Reset template.** `{handle}` is the account's handle; the rest as above.
+
+```text
+Here is how to choose a new password for your {App} account, {handle}.
+
+1. Open this link: {link}
+2. Choose a new password, then tap Reset.
+
+If your {handle-word} and the reset code aren't filled in for you, tap Connect, then "Forgot password?", and enter your {handle-word} ({handle}), this code and a new password: {code}
+
+The code works once, until {expiry}.
+```
+
+With Alex's values (`{App}` = Alex, `{about}` = "the snooker and pool app", `{handle-word}` = nickname, `{register-link}` = "Register with an invite code") these give Alex's messages word for word. Keep the button and link names in the message the same as on the forms: if a form's button changes, change the message.
+
+### Link shapes
+
+Both links point at the **tenant's home page** (the club or society page, keeping `?club=` or `?societyId=`), or at `index.html` in an app with one tenant:
+
+- Invite: `?invite=<code>`
+- Reset: `?reset=<code>&handle=<handle>`. The handle isn't secret, and the server checks that the code belongs to that account.
+
+Build them with `URL` and `searchParams.set`, so the code is encoded and the tenant parameter is kept.
+
+What opening a link does (Alex: `openCodeFromLink`, called on page load):
+
+1. **Take the parameters out of the address** with `history.replaceState`, so a reload, a bookmark or a screenshot doesn't carry the code.
+2. **Invite:** open Register with the code filled in (in a multi-tenant app, **Join** another club or society instead when someone is already connected), **preview** the invite at once (a call that needs no sign-in) to show what it is for, and focus the next empty field. For the guest flow and the linking rules, see product rule 3.
+3. **Reset:** open Reset password with the handle and code filled in and focus the new password.
+4. **Never link or reset silently when someone else is connected on the phone.** Say so on the form: "You are connected as *x* on this device; resetting connects you as *handle* instead." The phone may be shared, or the admin may be testing the link.
+5. After a successful reset, connect with the new password and go on as after Connect.
+
+### Server side (per app)
+
+Endpoints, tables and action names stay per app. The rules that matter:
+
+- Invite and reset codes are **separate**: a reset code can't register, and an invite can't reset (Alex keeps both in one table with a `purpose` column, and every lookup names the purpose).
+- Codes are **one-time** (claimed atomically before use), **expiring** (Alex: 24 hours for resets), **hashed** at rest, and never logged. The plain code is returned only once, to the admin who made it.
+- A **preview** action for invites that needs no sign-in and is rate-limited; it says what the invite is for (tenant, player, role).
+- A reset checks that the code was issued for that handle, and gives the same error ("*Handle* or reset code is wrong") whether the handle or the code is wrong. A successful reset ends the account's other sessions.
+
 ## Client checklist (new app)
 
 - [ ] Guest path works with no token
@@ -65,6 +153,7 @@ Help copy may say “sign in” for clarity; chrome buttons should say **Connect
 - [ ] Sign out clears local session and notifies the server when possible
 - [ ] Nav chip reflects guest vs signed-in
 - [ ] API calls that need auth attach the session token
+- [ ] Invites and reset codes: code dialog, Share message, links that fill in the forms (see [Sending invites and reset codes](#sending-invites-and-reset-codes))
 - [ ] Contextual help keys for Connect / Register / Reset if the app uses that pattern
 
 ## Not this pattern: Admin Mode
