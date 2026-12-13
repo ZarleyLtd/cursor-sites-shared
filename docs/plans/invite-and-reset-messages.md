@@ -4,6 +4,8 @@ Plan for a change to the shared Connect-style account pattern (`account/`). It c
 
 **Build order:** Alex's reset link first (Alex plan item 1), so the pattern has a working reference for both invites and resets; then this plan. Bringing the pattern into other apps (theGolfApp, BGS, Stomper and the rest) is separate work, done in each app when wanted.
 
+**Progress:** item 1 built in `c8d04e3` (13 Dec 2026). Alex report `56185a18` can now be closed (Alex item 1 was built in `22484ea`).
+
 | Item | Report | Kind | Size |
 |---|---|---|---|
 | [1. Shared pattern: sending invites and reset codes](#item-1-shared-pattern-sending-invites-and-reset-codes) | Alex `56185a18` | idea | M |
