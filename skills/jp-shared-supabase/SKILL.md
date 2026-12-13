@@ -1,5 +1,5 @@
 ---
-name: shared-supabase
+name: jp-shared-supabase
 description: Apply schema, migration or Edge Function changes on the shared CursorSites "Apps" Supabase project (ref yzyipxvlsoxfphwobfkb). Use whenever a CursorSites app needs a new table, column, index, view, RLS policy, storage bucket or migration, or when the user mentions shared Supabase, the Apps project, apply_migration or supabase db push, or before running any supabase CLI command in a repo under C:\CursorSites.
 ---
 

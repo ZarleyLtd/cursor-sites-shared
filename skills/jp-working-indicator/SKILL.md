@@ -1,5 +1,5 @@
 ---
-name: working-indicator
+name: jp-working-indicator
 description: Implement or reference the CursorSites working indicator, a busy overlay that only appears after a delay. Use when the user asks for a working indicator, busy overlay, "please wait", a saving spinner, or feedback for actions expected to take more than about 500 ms (uploads, network writes, image compression) in any app under C:\CursorSites.
 ---
 
@@ -16,8 +16,8 @@ A full-viewport busy overlay that shows a spinner and a short message while an a
 
 - Instant local UI updates.
 - Background refreshes the user can ignore. Never block the whole app for those.
-- Short success or no-op text: use `brief-message` instead.
-- A Yes/No choice: use `confirm-dialog` instead.
+- Short success or no-op text: use `jp-brief-message` instead.
+- A Yes/No choice: use `jp-confirm-dialog` instead.
 
 ## Implementation
 

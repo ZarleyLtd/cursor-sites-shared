@@ -1,5 +1,5 @@
 ---
-name: user-account
+name: jp-user-account
 description: Implement or reference the CursorSites Connect-style user account pattern (handle and password, invite-based registration, admin reset codes, read access for guests). Use when the user asks for user accounts, Connect, sign-in with a handle, contributor or player accounts, registration invites, password reset codes, invite or reset links and the message that sends them, or account chrome like FamilyTree's or the snooker apps', in any app under C:\CursorSites.
 ---
 
@@ -52,7 +52,7 @@ When an admin makes an invite or reset code, follow the spec section **Sending i
 - [ ] Sign out clears local state and tells the server when possible.
 - [ ] The nav chip shows the guest or signed-in state.
 - [ ] Invites and reset codes: code dialog, Share message and links that fill in the forms.
-- [ ] Contextual-help keys exist for Connect, Register and Reset, if the app uses `contextual-help`.
+- [ ] Contextual-help keys exist for Connect, Register and Reset, if the app uses `jp-contextual-help`.
 
 ## Admin Mode is a separate pattern
 

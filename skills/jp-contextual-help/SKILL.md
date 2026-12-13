@@ -1,5 +1,5 @@
 ---
-name: contextual-help
+name: jp-contextual-help
 description: Implement or reference the CursorSites click-to-target contextual help pattern, where the user taps a ? button and then taps a control to see what it does. Use when the user asks for contextual help, help mode, click-to-target help, data-help attributes, a help catalog, or a ? help button like FamilyTree's, in any app under C:\CursorSites.
 ---
 
@@ -17,8 +17,8 @@ This is not the brief-message pattern, and it is not Splitify's "How it works" d
 ## When not to use
 
 - A one-time product tour: use a dialog instead.
-- Feedback after an action: use `brief-message`.
-- Errors or Yes/No choices: use an alert or `confirm-dialog`.
+- Feedback after an action: use `jp-brief-message`.
+- Errors or Yes/No choices: use an alert or `jp-confirm-dialog`.
 
 ## Implementation
 

@@ -1,6 +1,6 @@
 ---
-name: feedback-review
-description: Review the bug and idea reports sent with a CursorSites app's in-app report button, investigate each one in the code, write a work-package plan in docs/plans/ and set the reports' statuses; build planned items; and close a plan once its items are built. Use in any app under C:\CursorSites that has feedback reports when the user asks to review feedback, review the reports, look at the bug reports, triage feedback, make a work package from the reports, see what feedback is still open, build the planned feedback or a plan item, close the feedback plan, or runs "feedback-review".
+name: jp-feedback-review
+description: Review the bug and idea reports sent with a CursorSites app's in-app report button, investigate each one in the code, write a work-package plan in docs/plans/ and set the reports' statuses; build planned items; and close a plan once its items are built. Use in any app under C:\CursorSites that has feedback reports when the user asks to review feedback, review the reports, look at the bug reports, triage feedback, make a work package from the reports, see what feedback is still open, build the planned feedback or a plan item, close the feedback plan, or runs "jp-feedback-review".
 ---
 
 # Feedback review (CursorSites)
@@ -16,7 +16,7 @@ Work in the app's repo. Read the **Feedback reports** section of its `CLAUDE.md`
 - the tenant join and name column, if any (Alex: `left join alex.clubs c on c.club_id = r.club_id`, `c.name`);
 - where pages map to files (usually `PROJECT_MAP.md`).
 
-If the section is missing, the app hasn't got the pattern: say so and stop (the `feedback-report` skill adds it). Below, `<schema>`, `<bucket>` and the tenant join stand for these values.
+If the section is missing, the app hasn't got the pattern: say so and stop (the `jp-feedback-report` skill adds it). Below, `<schema>`, `<bucket>` and the tenant join stand for these values.
 
 ## Rules
 
@@ -24,7 +24,7 @@ If the section is missing, the app hasn't got the pattern: say so and stop (the 
 - **Don't implement anything in a review run** unless the user asks. Its output is a plan.
 - **Never delete reports** or their pictures in the bucket.
 - **Ask before writing statuses.** Show the plan summary and the status each report will get, then update.
-- Use the Supabase MCP tools on the app's project and **only the app's schema** (see the `shared-supabase` skill). `execute_sql` for reads and status updates; no migrations here.
+- Use the Supabase MCP tools on the app's project and **only the app's schema** (see the `jp-shared-supabase` skill). `execute_sql` for reads and status updates; no migrations here.
 - Write `review_note` for the reporter, in plain language: what will happen, not how. They see it on their Reports page.
 - **Name reports the way the user knows them.** In questions, summaries and status tables, refer to a report by its reporter, date and time (local, e.g. "mrjohnpower, 8 Dec 20:40"), page and a few words of what it says, never by its ID. Report IDs belong only in the plan file and the SQL.
 - Plain words with the user: "save the plan to the project" rather than git jargon.
@@ -119,7 +119,7 @@ When the user asks to build feedback ("build the planned feedback", "what feedba
 
 ## Close mode
 
-"close the feedback plan" or `feedback-review close docs/plans/feedback-<date>.md` (if no plan is named and more than one has planned reports, ask which).
+"close the feedback plan" or `jp-feedback-review close docs/plans/feedback-<date>.md` (if no plan is named and more than one has planned reports, ask which).
 
 1. Read the plan. Find each item's commit: `git log --oneline --grep="feedback-<date> item" main`, or the report IDs, or ask.
 2. Fetch the reports with `plan_ref like 'docs/plans/feedback-<date>.md%'` and `status = 'planned'`.

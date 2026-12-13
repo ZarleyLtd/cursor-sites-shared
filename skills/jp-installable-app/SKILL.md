@@ -1,5 +1,5 @@
 ---
-name: installable-app
+name: jp-installable-app
 description: Make a static CursorSites project an "Edison-style installable app", so that Chrome on Android offers Install and adds a home-screen icon. Use when the user asks for an Edison-style installable app, an installable app, add to home screen, a PWA, a web app manifest, a service worker for offline use, or a home-screen icon like Edison's, in any app under C:\CursorSites.
 ---
 

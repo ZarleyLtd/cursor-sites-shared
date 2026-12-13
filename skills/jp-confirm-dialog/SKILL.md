@@ -1,5 +1,5 @@
 ---
-name: confirm-dialog
+name: jp-confirm-dialog
 description: Implement or reference the CursorSites in-page confirm dialog (a Yes/No overlay). Use when the user asks for a confirm dialog, ConfirmDialog, a confirmation step, a delete confirmation, or to replace window.confirm / native confirm prompts in any app under C:\CursorSites.
 ---
 
@@ -15,9 +15,9 @@ An in-page Yes/No overlay for destructive or hard-to-undo actions. It replaces `
 
 ## When not to use
 
-- Short no-op or success feedback: use `brief-message`.
-- Long waits: use `working-indicator`.
-- Explaining a feature: use `contextual-help`.
+- Short no-op or success feedback: use `jp-brief-message`.
+- Long waits: use `jp-working-indicator`.
+- Explaining a feature: use `jp-contextual-help`.
 - Errors the user fixes in a form: use an inline error.
 
 ## Implementation

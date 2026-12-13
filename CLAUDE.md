@@ -7,7 +7,7 @@ These apps used to be built with Cursor. The shared patterns are now Claude skil
 ## Where this file lives
 
 - The canonical copy is `cursor-sites-shared/CLAUDE.md` in the public repo **ZarleyLtd/cursor-sites-shared**. `C:\CursorSites\CLAUDE.md` only imports it. Edit the repo copy, then commit and push, because Edison's cloud agent reads the pushed version.
-- The skills live in `cursor-sites-shared/skills/`. Each `~/.claude/skills/<name>` folder on the owner's PC is a directory junction into that folder.
+- The skills live in `cursor-sites-shared/skills/`. Every shared skill's name starts with `jp-` (for example `jp-user-account`), so typing `/jp` lists them all. Each `~/.claude/skills/<name>` folder on the owner's PC is a directory junction into that folder.
 - Paths such as `cursor-sites-shared/ui/...` or `FamilyTree/assets/...` in this file and the skills are relative to the **CursorSites root**: the folder that holds every app (`C:\CursorSites` locally, `..` from inside an app).
 - **Edison cloud runs:** when an Edison ticket runs Claude in GitHub Actions, the workflow rebuilds this layout. The app is checked out with `cursor-sites-shared`, FamilyTree, ierne-snooker, Edison and CrossGunsSnooker beside it, this file is copied to the parent folder, and the skills are installed. Other apps are not there. In those runs, change and commit only the app being worked on. If the ticket needs a change to shared code, say so in the summary instead.
 
@@ -39,15 +39,15 @@ When the user names one of these patterns, use the matching skill. Each skill po
 
 | Pattern / phrase | Skill | Canonical spec |
 |---|---|---|
-| Brief message | `brief-message` | `cursor-sites-shared/ui/BRIEF_MESSAGE.md` |
-| Confirm dialog | `confirm-dialog` | `cursor-sites-shared/ui/CONFIRM_DIALOG.md` |
-| Working indicator | `working-indicator` | `cursor-sites-shared/ui/WORKING_INDICATOR.md` |
-| Contextual help (click-to-target **?**) | `contextual-help` | `cursor-sites-shared/ui/CONTEXTUAL_HELP.md` |
-| "Edison-style installable app" | `installable-app` | `cursor-sites-shared/installable-app/INSTALLABLE_APP.md` |
-| "Connect-style user account" | `user-account` | `cursor-sites-shared/account/USER_ACCOUNT.md` |
-| Shared Supabase database | `shared-supabase` | `cursor-sites-shared/supabase/SHARED_DATABASE.md` |
+| Brief message | `jp-brief-message` | `cursor-sites-shared/ui/BRIEF_MESSAGE.md` |
+| Confirm dialog | `jp-confirm-dialog` | `cursor-sites-shared/ui/CONFIRM_DIALOG.md` |
+| Working indicator | `jp-working-indicator` | `cursor-sites-shared/ui/WORKING_INDICATOR.md` |
+| Contextual help (click-to-target **?**) | `jp-contextual-help` | `cursor-sites-shared/ui/CONTEXTUAL_HELP.md` |
+| "Edison-style installable app" | `jp-installable-app` | `cursor-sites-shared/installable-app/INSTALLABLE_APP.md` |
+| "Connect-style user account" | `jp-user-account` | `cursor-sites-shared/account/USER_ACCOUNT.md` |
+| Shared Supabase database | `jp-shared-supabase` | `cursor-sites-shared/supabase/SHARED_DATABASE.md` |
 | JP logo ("Created by" footer credit) | `jp-logo` | `cursor-sites-shared/jp-logo/JP_LOGO.md` |
-| Feedback reports (in-app bug and idea reports, review into a plan) | `feedback-report` (add to an app), `feedback-review` (review, build, close) | `cursor-sites-shared/feedback/FEEDBACK_REPORT.md` |
+| Feedback reports (in-app bug and idea reports, review into a plan) | `jp-feedback-report` (add to an app), `jp-feedback-review` (review, build, close) | `cursor-sites-shared/feedback/FEEDBACK_REPORT.md` |
 
 Pick the pattern by situation:
 
@@ -104,7 +104,7 @@ Most of the web apps share this shape. Check the app's own `CLAUDE.md` for excep
 - **HTML components:** shared header, nav and footer markup lives in `components/*.html` and is **pasted** into every page; there are no runtime includes. To change one, edit `components/` first, then copy the change to every `.html` page.
 - **Paths:** use relative paths only, such as `assets/css/style.css`. Never use `/assets/...`, absolute URLs, `http://localhost` or drive letters in shipped files.
 - **CORS-simple requests:** use GET with no custom headers. For POST, use either `application/x-www-form-urlencoded` (golf and snooker apps) or `text/plain;charset=UTF-8` with a JSON string body (Scrabble, FamilyTree, theConfessional). This avoids preflight requests. Never set `Content-Type: application/json` on a GET.
-- **Backend:** one Supabase Edge Function per app, named `<app>-api`, deployed with `--no-verify-jwt`. It runs on the shared **Apps** project (`yzyipxvlsoxfphwobfkb`) and each app has its own schema. **Never run `supabase db push`**; use the `shared-supabase` skill. The browser never holds the service role key.
+- **Backend:** one Supabase Edge Function per app, named `<app>-api`, deployed with `--no-verify-jwt`. It runs on the shared **Apps** project (`yzyipxvlsoxfphwobfkb`) and each app has its own schema. **Never run `supabase db push`**; use the `jp-shared-supabase` skill. The browser never holds the service role key.
 - **Images:** compress in the browser to about 100 KB JPEG before upload. Never upload originals.
 - **PWAs:** in apps with `sw.js`, update the shell list and bump the cache name whenever page assets change. Splitify instead uses an asset-version cache-bust; see its `CLAUDE.md`.
 - **Legacy:** `backend/code.gs` (Google Apps Script plus Sheets) and `rnrREADME.md` files are reference only. Don't change them.

@@ -4,7 +4,7 @@ An in-app button that lets people report a **bug** or an **idea** about the page
 
 Reference implementation: **Alex** (`docs/plans/feedback-reports.md` there has the full design history and the findings from its first run).
 
-Skills: `feedback-report` adds this to an app; `feedback-review` reviews the reports, builds plan items and closes plans.
+Skills: `jp-feedback-report` adds this to an app; `jp-feedback-review` reviews the reports, builds plan items and closes plans.
 
 ## The cycle
 
@@ -84,7 +84,7 @@ Optional globals it uses when present: `WorkingIndicator`, `BriefMessage`.
 
 ## Server
 
-Each app stores its own reports (shared Supabase project, the app's own schema; see the `shared-supabase` skill).
+Each app stores its own reports (shared Supabase project, the app's own schema; see the `jp-shared-supabase` skill).
 
 - **Table and bucket:** `server/feedback-reports.sql`, a template: `<schema>.feedback_reports` and the private bucket `<app>-feedback` (pictures at `<reportId>/<n>.jpg`).
 - **Actions:** `server/feedback.ts` is Alex's module, kept as a reference. Adapt it to the app's own actor, database and storage helpers. Keep this contract:
@@ -108,7 +108,7 @@ A page (Alex: `feedback.html`, `assets/js/pages/feedback.js`) listing reports ne
 
 ## The app's CLAUDE.md
 
-The `feedback-review` skill reads a **Feedback reports** section in the app's `CLAUDE.md`. It must name:
+The `jp-feedback-review` skill reads a **Feedback reports** section in the app's `CLAUDE.md`. It must name:
 
 - the table (`<schema>.feedback_reports`) and the Supabase project ref;
 - the bucket (`<app>-feedback`);

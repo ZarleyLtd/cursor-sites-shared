@@ -4,15 +4,15 @@ Cross-project patterns shared by multiple repos under this folder. When asking a
 
 | Pattern | Phrase / skill | Canonical spec |
 |---------|----------------|----------------|
-| Brief message | `brief-message` | [ui/BRIEF_MESSAGE.md](ui/BRIEF_MESSAGE.md) |
-| Confirm dialog | `confirm-dialog` | [ui/CONFIRM_DIALOG.md](ui/CONFIRM_DIALOG.md) |
-| Working indicator | `working-indicator` | [ui/WORKING_INDICATOR.md](ui/WORKING_INDICATOR.md) |
-| Contextual help | `contextual-help` | [ui/CONTEXTUAL_HELP.md](ui/CONTEXTUAL_HELP.md) |
-| Edison-style installable app | `installable-app` | [installable-app/INSTALLABLE_APP.md](installable-app/INSTALLABLE_APP.md) |
-| Connect-style user account | `user-account` | [account/USER_ACCOUNT.md](account/USER_ACCOUNT.md) |
-| Shared Supabase database | `shared-supabase` | [supabase/SHARED_DATABASE.md](supabase/SHARED_DATABASE.md) |
+| Brief message | `jp-brief-message` | [ui/BRIEF_MESSAGE.md](ui/BRIEF_MESSAGE.md) |
+| Confirm dialog | `jp-confirm-dialog` | [ui/CONFIRM_DIALOG.md](ui/CONFIRM_DIALOG.md) |
+| Working indicator | `jp-working-indicator` | [ui/WORKING_INDICATOR.md](ui/WORKING_INDICATOR.md) |
+| Contextual help | `jp-contextual-help` | [ui/CONTEXTUAL_HELP.md](ui/CONTEXTUAL_HELP.md) |
+| Edison-style installable app | `jp-installable-app` | [installable-app/INSTALLABLE_APP.md](installable-app/INSTALLABLE_APP.md) |
+| Connect-style user account | `jp-user-account` | [account/USER_ACCOUNT.md](account/USER_ACCOUNT.md) |
+| Shared Supabase database | `jp-shared-supabase` | [supabase/SHARED_DATABASE.md](supabase/SHARED_DATABASE.md) |
 | JP logo (footer credit) | `jp-logo` | [jp-logo/JP_LOGO.md](jp-logo/JP_LOGO.md) |
-| Feedback reports | `feedback-report`, `feedback-review` | [feedback/FEEDBACK_REPORT.md](feedback/FEEDBACK_REPORT.md) |
+| Feedback reports | `jp-feedback-report`, `jp-feedback-review` | [feedback/FEEDBACK_REPORT.md](feedback/FEEDBACK_REPORT.md) |
 
 Synced UI code (edit under `ui/`, `jp-logo/` or `feedback/`, then run `scripts/sync-ui.ps1`): brief message, confirm dialog (BGS), working indicator (Splitify), JP logo (Stomper), feedback reports (Alex). FamilyTree’s sheet-based confirm is not overwritten by sync until migrated.
 
@@ -23,7 +23,7 @@ Short, ephemeral UI feedback anchored to the control the user clicked. Not a mod
 - **Canonical spec:** [ui/BRIEF_MESSAGE.md](ui/BRIEF_MESSAGE.md)
 - **Canonical code:** [ui/](ui/)
 - **Sync script:** `scripts/sync-ui.ps1`
-- **Skill:** `brief-message`
+- **Skill:** `jp-brief-message`
 
 When adding brief-message behaviour to a new project, sync the shared files and add a thin `docs/UI_BRIEF_MESSAGE.md` that links to the canonical spec.
 
@@ -33,7 +33,7 @@ In-page Yes/No overlay for destructive or hard-to-undo actions. Prefer this over
 
 - **Canonical spec:** [ui/CONFIRM_DIALOG.md](ui/CONFIRM_DIALOG.md)
 - **Canonical code:** `confirm-dialog.js` / `confirm-dialog.css` under [ui/](ui/)
-- **Skill:** `confirm-dialog`
+- **Skill:** `jp-confirm-dialog`
 
 ## Working indicator
 
@@ -41,7 +41,7 @@ Busy overlay for user-started work expected to take more than ~500 ms. The overl
 
 - **Canonical spec:** [ui/WORKING_INDICATOR.md](ui/WORKING_INDICATOR.md)
 - **Canonical code:** `working-indicator.js` / `working-indicator.css` under [ui/](ui/)
-- **Skill:** `working-indicator`
+- **Skill:** `jp-working-indicator`
 
 ## Contextual help (click-to-target)
 
@@ -49,7 +49,7 @@ Busy overlay for user-started work expected to take more than ~500 ms. The overl
 
 - **Canonical spec:** [ui/CONTEXTUAL_HELP.md](ui/CONTEXTUAL_HELP.md)
 - **Reference implementation:** FamilyTree (`assets/js/components/contextual-help.js`, `assets/css/contextual-help.css`, `assets/js/utils/help-catalog.js`)
-- **Skill:** `contextual-help`
+- **Skill:** `jp-contextual-help`
 
 Nothing in this pattern is synced by `sync-ui.ps1`. Copy the engine, retarget the catalog global, and write a new catalog. Add a thin `docs/UI_CONTEXTUAL_HELP.md` that links to the canonical spec.
 
@@ -59,7 +59,7 @@ A static site that Chrome on Android offers to **Install**, adding a home-screen
 
 - **Canonical spec:** [installable-app/INSTALLABLE_APP.md](installable-app/INSTALLABLE_APP.md)
 - **Reference implementation:** the Edison repo (`manifest.json`, `sw.js`, the `<head>` links, and the registration in `assets/js/main.js`)
-- **Skill:** `installable-app`
+- **Skill:** `jp-installable-app`
 
 Copy the manifest, icons, and service worker into the project. Nothing in this pattern is synced by `sync-ui.ps1`.
 
@@ -69,7 +69,7 @@ Handle + password **Connect**, guest-readable by default, one-time registration 
 
 - **Canonical spec:** [account/USER_ACCOUNT.md](account/USER_ACCOUNT.md)
 - **References:** FamilyTree shell + `tree-access.js`; ierne-snooker / CrossGunsSnooker `player-session.js`
-- **Skill:** `user-account`
+- **Skill:** `jp-user-account`
 
 Not synced. Distinct from site-wide **Admin Mode** unlock.
 
@@ -78,7 +78,7 @@ Not synced. Distinct from site-wide **Admin Mode** unlock.
 Several apps share one Supabase project with per-app schemas. Do not use `supabase db push` for schema changes on that project.
 
 - **Canonical spec:** [supabase/SHARED_DATABASE.md](supabase/SHARED_DATABASE.md)
-- **Skill:** `shared-supabase`
+- **Skill:** `jp-shared-supabase`
 
 ## JP logo
 
@@ -101,11 +101,11 @@ Promote to a full spec + skill when reuse is clear:
 
 ## Feedback reports
 
-A floating button (for the app's main admin at first) that sends a **bug** or **idea** with what the reporter was looking at: page, URL, open dialogs, page text, what is filled in (never passwords) and a screenshot. Reports go to the app's own schema; reporters follow them on a Reports page. In Claude Code, the `feedback-review` skill reviews new reports into `docs/plans/feedback-<date>.md`, builds the items and closes the plan, so the reporter sees each report done.
+A floating button (for the app's main admin at first) that sends a **bug** or **idea** with what the reporter was looking at: page, URL, open dialogs, page text, what is filled in (never passwords) and a screenshot. Reports go to the app's own schema; reporters follow them on a Reports page. In Claude Code, the `jp-feedback-review` skill reviews new reports into `docs/plans/feedback-<date>.md`, builds the items and closes the plan, so the reporter sees each report done.
 
 - **Canonical spec:** [feedback/FEEDBACK_REPORT.md](feedback/FEEDBACK_REPORT.md)
 - **Canonical code:** `feedback-report.js`, `feedback-report.css`, `modern-screenshot.js` under [feedback/](feedback/) (synced); server template and reference under [feedback/server/](feedback/server/)
 - **Reference implementation:** Alex
-- **Skills:** `feedback-report` (add it to an app), `feedback-review` (review, build, close)
+- **Skills:** `jp-feedback-report` (add it to an app), `jp-feedback-review` (review, build, close)
 
 Each app keeps its settings in its own `assets/js/config/feedback-config.js` (`FeedbackReportConfig`), never in the synced files.

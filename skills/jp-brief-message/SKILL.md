@@ -1,5 +1,5 @@
 ---
-name: brief-message
+name: jp-brief-message
 description: Implement or reference the CursorSites "brief message" UI pattern, which is ephemeral feedback shown next to the control the user tapped and dismissed automatically after about 1 s. Use when the user asks for a brief message, transient or contextual feedback, showInfoMessage, "Score already recorded"-style no-op feedback, or anything toast-like that shouldn't be a modal, in any app under C:\CursorSites.
 ---
 
@@ -18,7 +18,7 @@ Brief messages are ephemeral, non-blocking feedback shown **near the control** t
 - Errors that need the user to act → use an alert banner or modal.
 - Long text or forms → use a modal or expandable section.
 - Persistent state → update the page inline.
-- Yes/No choices → use `confirm-dialog`. Waits longer than 500 ms → use `working-indicator`. Explaining what a feature does → use `contextual-help`.
+- Yes/No choices → use `jp-confirm-dialog`. Waits longer than 500 ms → use `jp-working-indicator`. Explaining what a feature does → use `jp-contextual-help`.
 
 ## Implementation
 
