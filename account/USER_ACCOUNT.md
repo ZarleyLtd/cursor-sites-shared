@@ -146,6 +146,18 @@ Endpoints, tables and action names stay per app. The rules that matter:
 - **Change password** needs a session, is rate-limited per account and per IP, checks the current password with the same hash as Connect and the new one with the same rules as Register, and revokes the account's other sessions but not the calling one. Neither password is ever logged.
 - A reset checks that the code was issued for that nickname, and gives the same error ("Nickname or reset code is wrong") whether the nickname or the code is wrong. A successful reset ends the account's other sessions.
 
+## Non-player accounts (apps with players only)
+
+**This section applies only to apps where an account normally belongs to a player:** CrossGunsSnooker, ierne-snooker, Alex and ierne-tennis. Most CursorSites apps have no players, and this does not apply to them.
+
+In those apps an invite usually names the player the account is for. Sometimes the account is for someone who is not a player, such as a committee member who approves results or helps run the league. CrossGunsSnooker is the reference implementation; the other player apps can copy it when they need it.
+
+- **The invite names no player.** In the admin's player picker, the choice is labelled **Non-player**. Registering from that invite makes an account with no player (`player_id` null).
+- **The invite can give a role:** none, **Approver** or **Admin**, set on the account when it registers. An account is never both Approver and Admin. CrossGuns stores this as `invites.grant_role`, which is null, `approver` or `admin`.
+- **The invite can carry a note,** such as "Finbar", so the admin can see later who it was for. It shows on the invite ("Invite for Finbar (Approver)") and, once used, on the account ("Not a player · for Finbar"). CrossGuns keeps the note in the invite's `label` column.
+- **The wording says it is not a player.** The invite preview says "You are registering an account that is not a player in the league, as an approver". The code message says what the person is invited to do, e.g. "join … as an approver", or just "make an account" when there is no role. The account dialog says "Not a player". Anywhere a player's name would show, such as who entered or approved a result, the nickname shows instead.
+- **Server:** joins from accounts to players are left joins. Register takes the player only from the invite, never from the client. The account summary gives a non-player account an empty player id, so checks such as "is this my match" never match it: it can only do what its role allows.
+
 ## Client checklist (new app)
 
 - [ ] Guest path works with no token
