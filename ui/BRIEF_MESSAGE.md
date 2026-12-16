@@ -39,7 +39,7 @@ BriefMessage('No Score entered', saveBtn);
 
 ## Behaviour
 
-1. Creates a fixed-position element with class `brief-message`
+1. Creates a fixed-position element with class `brief-message`, mounted in the topmost open **modal** `<dialog>` (opened with `showModal()`) if there is one, otherwise in `<body>`. A modal dialog sits in the browser's top layer, so a message in `<body>` would be hidden behind it.
 2. Positions it above the anchor element (flips below if there is no room at the top)
 3. Sets `role="status"` and `aria-live="polite"` for screen readers
 4. Removes the element after the duration (default **1000 ms**)
