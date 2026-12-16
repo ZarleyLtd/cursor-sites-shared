@@ -55,8 +55,8 @@ foreach ($name in $briefTargets) {
     Sync-Pair -ProjectName $name -JsName 'brief-message.js' -CssName 'brief-message.css'
 }
 
-# Confirm dialog — BGS only for now (FamilyTree still uses sheet-based ConfirmDialog.show(title, message, label, onYes))
-$confirmTargets = @('BGS', 'ierne-tennis', 'ZarleyBooks', 'Alex')
+# Confirm dialog (FamilyTree still uses sheet-based ConfirmDialog.show(title, message, label, onYes))
+$confirmTargets = @('BGS', 'ierne-tennis', 'ZarleyBooks', 'Alex', 'CrossGunsSnooker')
 foreach ($name in $confirmTargets) {
     Sync-Pair -ProjectName $name -JsName 'confirm-dialog.js' -CssName 'confirm-dialog.css'
 }

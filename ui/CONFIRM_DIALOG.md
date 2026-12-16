@@ -61,7 +61,7 @@ ConfirmDialog.show({
 ## Behaviour
 
 1. Closes any existing confirm overlay first
-2. Creates a fixed full-viewport overlay with class `confirm-dialog`
+2. Creates a fixed full-viewport overlay with class `confirm-dialog`, mounted in the topmost open **modal** `<dialog>` (one opened with `showModal()`) if there is one, otherwise in `<body>`. A modal dialog sits in the browser's top layer and makes the rest of the page inert, so an overlay in `<body>` would be behind it and could not be tapped. Apps need no workaround (such as closing their dialog first) to confirm from inside one.
 3. Sets `role="dialog"` and `aria-modal="true"`
 4. Escape or backdrop click → cancel (`false`)
 5. Focus starts on OK (or Cancel when `danger: true`)
@@ -71,10 +71,12 @@ ConfirmDialog.show({
 
 Canonical stylesheet: `cursor-sites-shared/ui/confirm-dialog.css` (synced as `assets/css/confirm-dialog.css`).
 
+The variables are declared on `.confirm-dialog` itself, so set your values there (after the import), not on `:root`, which they would override.
+
 ```css
 @import url('confirm-dialog.css');
 
-:root {
+.confirm-dialog {
   --confirm-bg: #2e7d32;
   --confirm-danger-bg: #b82e35;
   --confirm-ok-color: #2e7d32;
