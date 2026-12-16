@@ -2,7 +2,7 @@
 
 Plan for a change to the shared Connect-style account pattern (`account/`). It came up on 15 Dec 2026 while bringing CrossGunsSnooker up to the pattern (`CrossGunsSnooker/docs/plans/accounts-invites-and-feedback.md`, item A9). Alex already has the feature, which makes it the reference.
 
-**Status:** item 1 built (15 Dec 2026), together with a wording change decided the same day: the pattern says **nickname**, never "handle", in everything people read (code and API fields may keep `handle`). Item 2 (Alex) not built yet.
+**Status:** item 1 built (15 Dec 2026), together with a wording change decided the same day: the pattern says **nickname**, never "handle", in everything people read (code and API fields may keep `handle`). Item 2 (Alex) built (16 Dec 2026, branch `change-password-ends-sessions`): `changePassword` ends the account's other sessions in the same transaction, with a per-account rate limit; deployed.
 
 **Build order:** this plan first, so that the spec and the skill describe the feature. Then CrossGunsSnooker item A9 builds it in that app. Alex needs one small change (item 2). The other apps (ierne-snooker, theGolfApp, BGS, Stomper, FamilyTree) get it in their own work, when wanted.
 
