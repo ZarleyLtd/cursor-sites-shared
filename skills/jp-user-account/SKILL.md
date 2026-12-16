@@ -34,6 +34,12 @@ Copy their shape and retarget the API and storage keys:
 4. Dispatch a named `CustomEvent` when the session changes, so the nav and admin chrome can refresh.
 5. API calls that need authentication attach the session token. The server hashes passwords, invite codes and tokens, and never logs them.
 
+## Non-player accounts (player apps only)
+
+Only for apps where accounts normally belong to players: CrossGunsSnooker, ierne-snooker, Alex and ierne-tennis. Other apps have no players; skip this.
+
+An invite there can name no player (picker choice **Non-player**), optionally give the account the Approver or Admin role (never both), and carry a note such as "Finbar" so the admin can see later who it was for. CrossGunsSnooker is the reference; follow the spec section **Non-player accounts** in `USER_ACCOUNT.md`.
+
 ## Sending invites and reset codes
 
 When an admin makes an invite or reset code, follow the spec section **Sending invites and reset codes** in `USER_ACCOUNT.md`, with Alex as the reference. In short:
