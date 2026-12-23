@@ -62,7 +62,7 @@ foreach ($name in $confirmTargets) {
 }
 
 # Working indicator. The shared JS keeps the SplitifyWorking alias for Splitify's older call sites
-$workingTargets = @('Splitify', 'ierne-tennis', 'Edison', 'ZarleyBooks', 'Alex', 'Stomper')
+$workingTargets = @('Splitify', 'ierne-tennis', 'Edison', 'ZarleyBooks', 'Alex', 'Stomper', 'FamilyTree')
 foreach ($name in $workingTargets) {
     Sync-Pair -ProjectName $name -JsName 'working-indicator.js' -CssName 'working-indicator.css'
 }
