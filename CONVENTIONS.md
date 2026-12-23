@@ -14,7 +14,7 @@ Cross-project patterns shared by multiple repos under this folder. When asking a
 | JP logo (footer credit) | `jp-logo` | [jp-logo/JP_LOGO.md](jp-logo/JP_LOGO.md) |
 | Feedback reports | `jp-feedback-report`, `jp-feedback-review` | [feedback/FEEDBACK_REPORT.md](feedback/FEEDBACK_REPORT.md) |
 
-Synced UI code (edit under `ui/`, `jp-logo/` or `feedback/`, then run `scripts/sync-ui.ps1`): brief message, confirm dialog (BGS), working indicator (Splitify), JP logo (Stomper), feedback reports (Alex). FamilyTree’s sheet-based confirm is not overwritten by sync until migrated.
+Synced UI code (edit under `ui/`, `jp-logo/` or `feedback/`, then run `scripts/sync-ui.ps1`): brief message, confirm dialog, working indicator, JP logo and feedback reports, each to the apps in its target list in the script (`$briefTargets`, `$confirmTargets`, `$workingTargets`, `$jpLogoTargets`, `$feedbackTargets`). FamilyTree’s sheet-based confirm is not overwritten by sync until migrated.
 
 ## Brief message
 

@@ -85,3 +85,11 @@ Edit the canonical files under `cursor-sites-shared/ui/` first, then run the syn
 | theGolfApp | Scorecard save no-ops, handicap history reasons |
 | BGS | Scorecard save no-ops |
 | FamilyTree | Connect/register no-ops, copied invite codes |
+| Edison | Missing ticket title, link or note; note added or saved; agent saved, sent or deployed |
+| Scrabble | Admin mode locked/unlocked, incorrect code, no game to delete |
+| ierne-snooker | Result-slip photo uploaded/removed, copied invite and reset codes |
+| CrossGunsSnooker | Result-slip photo uploaded/removed, copied codes, password changed |
+| ierne-tennis | Result-slip photo uploaded/removed, copied codes, "Player Added" |
+| Stomper | Saved, signed in/out, loop off, report sent, sign-in prompts for favourites |
+| ZarleyBooks | Saved, copied, save and delete errors in the ledger, invoices and notes |
+| Alex | Saved, copied codes, password changed, code cancelled, report sent |

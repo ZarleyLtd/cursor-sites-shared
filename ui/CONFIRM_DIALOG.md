@@ -99,7 +99,7 @@ From `cursor-sites-shared`:
 
 Edit the canonical files under `cursor-sites-shared/ui/` first, then run the sync script.
 
-`sync-ui.ps1` currently seeds **BGS**. **FamilyTree** still uses a sheet-based `ConfirmDialog.show(title, message, label, onYes)` and is not overwritten until that app is migrated.
+`sync-ui.ps1` currently seeds **BGS**, **ierne-tennis**, **ZarleyBooks**, **Alex** and **CrossGunsSnooker** (`$confirmTargets`). **FamilyTree** still uses a sheet-based `ConfirmDialog.show(title, message, label, onYes)` and is not overwritten until that app is migrated.
 
 ## Include on the page
 

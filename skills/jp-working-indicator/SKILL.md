@@ -46,7 +46,7 @@ Rules:
 
 ## Rollout
 
-`sync-ui.ps1` currently syncs this pattern only to **Splitify**. To add another app:
+`sync-ui.ps1` currently syncs this pattern to **Splitify**, **ierne-tennis**, **Edison**, **ZarleyBooks**, **Alex** and **Stomper**. To add another app:
 
 1. Add the app to `$workingTargets` in `cursor-sites-shared/scripts/sync-ui.ps1`.
 2. Run the script.

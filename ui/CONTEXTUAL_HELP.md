@@ -255,9 +255,13 @@ Chart files that set `data-help` on SVG: `pedigree-chart.js`, `descendants-chart
 | Stomper | Copied from FamilyTree. One page (`data-page="player"`). There is a **?** in the top bar and in each native `<dialog>` header, and `host()` mounts the banner and popover inside the open modal. In help mode, `.video::after` covers the YouTube iframe. Catalog `window.StomperHelpCatalog` in `assets/js/utils/help-catalog.js`. |
 | Splitify | A different help UI. The **?** (`help-strip-trigger` in `assets/js/pages/uploader.js`) opens a static “How it works” dialog of illustrated steps (`#help-strip-dialog` in `index.html`). No `data-help`, no armed mode, no per-control popover. |
 | ZarleyBooks | Copied from FamilyTree. The **?** is in the header (`shell.js`) and in every sheet (`sheet.js`). The engine adds column help: a table cell with no `data-help` of its own uses its `<th>`'s topic, so tapping a figure explains where that column comes from. Catalog `window.ZarleyBooksHelpCatalog`, with a `lines` map giving each P&L and balance-sheet line a topic about its source. |
-| theConfessional, theGolfApp, BGS, Edison, Scrabble, RnR, ierne-snooker, ZarleyClosedown, HelloWorldCursorSite, 4NextBus, 4NextDart, 4NextLocalTrain, 4NextTram, CrossGunsSnooker | No contextual-help markup or engine. |
+| ierne-snooker | Copied from FamilyTree. **?** in the shared header on every page and in the result dialog (`components/result-dialog.html`); popovers opened from a native `<dialog>` mount inside it. Engine `assets/js/components/contextual-help.js`, catalog `window.IerneHelpCatalog` in `assets/js/utils/help-catalog.js`. |
+| CrossGunsSnooker | Same as ierne-snooker: **?** in the header on every page and in the result dialog. Catalog `window.CrossGunsHelpCatalog` in `assets/js/utils/help-catalog.js`. |
+| ierne-tennis | Forked with ierne-snooker's engine. **?** in the header on every page. Catalog `window.IerneHelpCatalog` in `assets/js/utils/help-catalog.js`. |
+| Alex | Copied from ierne-snooker. **?** in the header on every page. Catalog `window.AlexHelpCatalog` in `assets/js/utils/help-catalog.js`. |
+| theConfessional, theGolfApp, BGS, Edison, Scrabble, RnR, ZarleyClosedown, HelloWorldCursorSite, 4NextBus, 4NextDart, 4NextLocalTrain, 4NextTram | No contextual-help markup or engine. |
 
-Searched sibling repos for `data-help`, `ContextualHelp`, `help-catalog`, `contextual-help`, `help-mode`, and help-labelled buttons. Only FamilyTree and Splitify’s strip matched, and they are different patterns. Stomper adopted the pattern later.
+Searched sibling repos for `data-help`, `ContextualHelp`, `help-catalog`, `contextual-help`, `help-mode`, and help-labelled buttons. Only FamilyTree and Splitify’s strip matched, and they are different patterns. Stomper, ZarleyBooks, ierne-snooker, CrossGunsSnooker, ierne-tennis and Alex adopted the pattern later.
 
 ## Copying into another app
 

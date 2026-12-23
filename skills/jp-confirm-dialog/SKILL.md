@@ -75,7 +75,7 @@ Theme variables:
 
 ## Where it's used
 
-- `sync-ui.ps1` currently syncs this only to **BGS**. To add an app, add it to `$confirmTargets` in `cursor-sites-shared/scripts/sync-ui.ps1` and run the script.
+- `sync-ui.ps1` currently syncs this to **BGS**, **ierne-tennis**, **ZarleyBooks**, **Alex** and **CrossGunsSnooker**. To add an app, add it to `$confirmTargets` in `cursor-sites-shared/scripts/sync-ui.ps1` and run the script.
 - **FamilyTree** still uses its own sheet-based `ConfirmDialog.show(title, message, label, onYes)`. Don't overwrite it until that app is migrated.
 - Apps with a bottom-sheet shell may wrap the same UX in a sheet. Prefer the shared overlay for new apps, and never invent a third confirm UI.
 
