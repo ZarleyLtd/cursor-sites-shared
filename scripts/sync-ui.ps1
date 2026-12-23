@@ -55,13 +55,13 @@ foreach ($name in $briefTargets) {
     Sync-Pair -ProjectName $name -JsName 'brief-message.js' -CssName 'brief-message.css'
 }
 
-# Confirm dialog (FamilyTree still uses sheet-based ConfirmDialog.show(title, message, label, onYes))
+# Confirm dialog. FamilyTree is left out: it still uses the sheet-based ConfirmDialog.show(title, message, label, onYes)
 $confirmTargets = @('BGS', 'ierne-tennis', 'ZarleyBooks', 'Alex', 'CrossGunsSnooker')
 foreach ($name in $confirmTargets) {
     Sync-Pair -ProjectName $name -JsName 'confirm-dialog.js' -CssName 'confirm-dialog.css'
 }
 
-# Working indicator — Splitify (keeps SplitifyWorking alias in shared JS)
+# Working indicator. The shared JS keeps the SplitifyWorking alias for Splitify's older call sites
 $workingTargets = @('Splitify', 'ierne-tennis', 'Edison', 'ZarleyBooks', 'Alex', 'Stomper')
 foreach ($name in $workingTargets) {
     Sync-Pair -ProjectName $name -JsName 'working-indicator.js' -CssName 'working-indicator.css'
