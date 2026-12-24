@@ -97,7 +97,8 @@ var SHELL = [
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) {
-    return cache.addAll(SHELL);
+    // Straight from the server, not the browser's own stored copies.
+    return cache.addAll(SHELL.map(function (path) { return new Request(path, { cache: 'reload' }); }));
   }));
   self.skipWaiting();
 });
@@ -118,7 +119,8 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== 'GET') return;
-  event.respondWith(fetch(event.request).then(function (response) {
+  // no-cache: ask the server whether each file has changed (usually a cheap 304).
+  event.respondWith(fetch(event.request, { cache: 'no-cache' }).then(function (response) {
     var copy = response.clone();
     caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
     return response;
@@ -130,6 +132,7 @@ self.addEventListener('fetch', function (event) {
 
 - Replace `SHELL` with the HTML, CSS, JS, and icons this site needs to paint. Leave out API responses and anything user-specific.
 - The `fetch` listener is required. Chrome will not offer Install for a manifest alone. Returning early for other origins keeps GitHub, Supabase, and similar calls out of this cache.
+- Keep `cache: 'no-cache'` and `cache: 'reload'`. GitHub Pages lets browsers reuse files for 10 minutes, so without them a new release shows up late, or half old and half new.
 - Set `CACHE_PREFIX` to this app’s own name (`myapp-shell-`), and keep the check for it in `activate`. Browser caches are shared by every app on `zarleyltd.github.io`, so without it an update to one app deletes the other apps’ offline copies. No app’s prefix may be the start of another’s. If the app has feedback reports, `cachePrefix` in `feedback-config.js` must be the same text.
 - Bump the version in `CACHE` (`v2`, and so on) whenever `SHELL` or a precached file changes, so the old cache is deleted on the next visit.
 
