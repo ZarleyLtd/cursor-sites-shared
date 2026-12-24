@@ -82,7 +82,8 @@ If the page has a Content-Security-Policy, `script-src 'self'` (or `worker-src '
 `sw.js` at the site root. Edison’s worker precaches the app shell, then uses network-first for same-origin GET requests and falls back to the cache when the network fails.
 
 ```js
-var CACHE = 'site-shell-v1';
+var CACHE_PREFIX = 'site-shell-';
+var CACHE = CACHE_PREFIX + 'v1';
 var SHELL = [
   './',
   './index.html',
@@ -101,9 +102,13 @@ self.addEventListener('install', function (event) {
   self.skipWaiting();
 });
 
+// Other CursorSites apps share this origin (zarleyltd.github.io), so only
+// delete this app's own old caches.
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) {
+    return Promise.all(keys.filter(function (key) {
+      return key.indexOf(CACHE_PREFIX) === 0 && key !== CACHE;
+    }).map(function (key) {
       return caches.delete(key);
     }));
   }));
@@ -125,7 +130,8 @@ self.addEventListener('fetch', function (event) {
 
 - Replace `SHELL` with the HTML, CSS, JS, and icons this site needs to paint. Leave out API responses and anything user-specific.
 - The `fetch` listener is required. Chrome will not offer Install for a manifest alone. Returning early for other origins keeps GitHub, Supabase, and similar calls out of this cache.
-- Bump the `CACHE` name (`site-shell-v2`, and so on) whenever `SHELL` or a precached file changes, so the old cache is deleted on the next visit.
+- Set `CACHE_PREFIX` to this app’s own name (`myapp-shell-`), and keep the check for it in `activate`. Browser caches are shared by every app on `zarleyltd.github.io`, so without it an update to one app deletes the other apps’ offline copies. No app’s prefix may be the start of another’s. If the app has feedback reports, `cachePrefix` in `feedback-config.js` must be the same text.
+- Bump the version in `CACHE` (`v2`, and so on) whenever `SHELL` or a precached file changes, so the old cache is deleted on the next visit.
 
 ## Registration
 
