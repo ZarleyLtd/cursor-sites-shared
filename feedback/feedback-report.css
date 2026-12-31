@@ -89,20 +89,31 @@ body.feedback-open .feedback-fab { display: none; }
 
 .feedback-dialog__shots { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0.4rem; }
 .feedback-dialog__attached { display: contents; }
-.feedback-dialog__shot { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; }
+.feedback-dialog__shot { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 100%; margin: 0; }
 .feedback-dialog__thumb { position: relative; display: block; padding: 0; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 6px; background: none; overflow: hidden; cursor: pointer; }
 .feedback-dialog__thumb img { display: block; width: auto; max-width: 100%; max-height: 140px; }
-/* The pen in a thumbnail's corner: tap to draw marks on the picture. */
-.feedback-dialog__pen {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  padding: 3px;
+/* A picture with its pens (yellow and red) in a column on its right. */
+.feedback-dialog__pic { display: flex; align-items: flex-start; gap: 8px; max-width: 100%; }
+.feedback-dialog__pic .feedback-dialog__thumb { flex: 0 1 auto; min-width: 0; }
+.feedback-dialog__pens { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.feedback-dialog .feedback-dialog__pens > .feedback-dialog__pen {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  color: var(--feedback-mark, #e11d48);
+  background: #fff;
+  color: #222;
+  cursor: pointer;
 }
-.feedback-dialog__pen path { fill: currentColor; stroke: #fff; stroke-width: 1.2; }
+.feedback-dialog .feedback-dialog__pens > .feedback-dialog__pen:hover,
+.feedback-dialog .feedback-dialog__pens > .feedback-dialog__pen:focus-visible { border-color: #222; }
+.feedback-dialog__pen path { fill: var(--pen); }
 .feedback-dialog__noshot { margin: 0 0 0.4rem; }
 
 .feedback-dialog__tick { display: flex; align-items: center; gap: 0.5em; margin: 0.35rem 0; cursor: pointer; }

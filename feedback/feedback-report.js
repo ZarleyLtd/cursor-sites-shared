@@ -36,7 +36,8 @@ var FeedbackReport = (function () {
     button: 'feedback-dialog__btn',
     primary: 'feedback-dialog__btn--primary',
     quiet: 'feedback-dialog__btn--quiet',
-    small: 'feedback-dialog__btn--small'
+    small: 'feedback-dialog__btn--small',
+    pen: ''   // given: the pens are the app's buttons, labelled Draw, with the colour in --pen; else round icons
   };
 
   var CFG = null;
@@ -92,8 +93,9 @@ var FeedbackReport = (function () {
   var SKIP_CLASSES = ['feedback-fab', 'feedback-dialog', 'feedback-mark', 'working-indicator', 'brief-message'];
   var MAX_MARKED = 10;
   var MARK_COLOR = '#e11d48';
-  var PEN_SVG = '<svg class="feedback-dialog__pen" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
-    '<path d="M4 20l1-4L16 5l3 3L8 19z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var YELLOW = '#facc15';
+  var PEN_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+    '<path d="M4 20l1-4L16 5l3 3L8 19z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   var BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
   var fab = null;
@@ -655,13 +657,13 @@ var FeedbackReport = (function () {
     return c || MARK_COLOR;
   }
 
-  /** Strokes are lists of { x, y } in the picture's own pixels. */
-  function drawStrokes(g, strokes, color, width) {
-    g.strokeStyle = color;
+  /** Strokes are lists of { x, y } in the picture's own pixels, each with the color it was drawn in. */
+  function drawStrokes(g, strokes, width) {
     g.lineWidth = width;
     g.lineCap = 'round';
     g.lineJoin = 'round';
     strokes.forEach(function (s) {
+      g.strokeStyle = s.color;
       g.beginPath();
       g.moveTo(s[0].x, s[0].y);
       if (s.length === 1) g.lineTo(s[0].x + 0.01, s[0].y);   // a tap leaves a dot
@@ -675,7 +677,7 @@ var FeedbackReport = (function () {
   }
 
   /** The picture with its strokes drawn in, as a JPEG data URL of about TARGET_BYTES. */
-  function flatten(img, strokes, color) {
+  function flatten(img, strokes) {
     var c = document.createElement('canvas');
     c.width = img.naturalWidth;
     c.height = img.naturalHeight;
@@ -683,7 +685,7 @@ var FeedbackReport = (function () {
     g.fillStyle = '#ffffff';
     g.fillRect(0, 0, c.width, c.height);
     g.drawImage(img, 0, 0);
-    drawStrokes(g, strokes, color, penWidth(img));
+    drawStrokes(g, strokes, penWidth(img));
     return canvasToJpeg(c);
   }
 
@@ -741,7 +743,7 @@ var FeedbackReport = (function () {
       function redraw() {
         g.clearRect(0, 0, canvas.width, canvas.height);
         g.drawImage(img, 0, 0);
-        drawStrokes(g, list, color, width);
+        drawStrokes(g, list, width);
         undoBtn.disabled = clearBtn.disabled = !list.length;
       }
       function point(ev) {
@@ -769,6 +771,7 @@ var FeedbackReport = (function () {
         ev.preventDefault();
         if (canvas.setPointerCapture) canvas.setPointerCapture(ev.pointerId);
         drawing = [point(ev)];
+        drawing.color = color;
         list.push(drawing);
         redraw();
       });
@@ -852,7 +855,7 @@ var FeedbackReport = (function () {
     if (window.WorkingIndicator) work = WorkingIndicator.withWorking(work, 'Opening the picture…');
     return work.then(function (img) {
       return openMarkView(img, [], color).then(function (strokes) {
-        return strokes.length ? flatten(img, strokes, color) : null;
+        return strokes.length ? flatten(img, strokes) : null;
       });
     });
   }
@@ -897,6 +900,17 @@ var FeedbackReport = (function () {
     var shot = shotUrl ? picture(shotUrl) : null;
     var shotMarked = [];   // the elements under the screenshot's marks (context.marked)
     var attached = [];     // pictures
+    /** A picture with its pens on its right, and Remove below them for an attached one. */
+    function pictureHtml(which, src, name, imgClass, extra) {
+      return '<div class="feedback-dialog__pic">' +
+        '<button type="button" class="feedback-dialog__thumb" data-fb-pic="' + which + '" aria-label="Mark ' + name.toLowerCase() + '" data-help="feedback.mark">' +
+        '<img class="' + imgClass + '" alt="' + name + '" src="' + src + '"></button>' +
+        '<div class="feedback-dialog__pens">' + ['yellow', 'red'].map(function (pen) {
+          return '<button type="button" class="' + (UI.pen || 'feedback-dialog__pen') + '" style="--pen: ' + (pen === 'yellow' ? YELLOW : 'var(--feedback-mark, ' + MARK_COLOR + ')') +
+            '" data-fb-pic="' + which + '" data-fb-pen="' + pen + '" aria-label="Draw on ' + name.toLowerCase() + ' in ' + pen + '" title="Draw in ' + pen + '" data-help="feedback.mark">' +
+            (UI.pen ? 'Draw' : PEN_SVG) + '</button>';
+        }).join('') + (extra || '') + '</div></div>';
+    }
     overlay = document.createElement('div');
     overlay.className = 'feedback-dialog' + (CFG.themed ? '' : ' feedback-dialog--plain');
     overlay.setAttribute('role', 'dialog');
@@ -919,8 +933,7 @@ var FeedbackReport = (function () {
       '<div class="feedback-dialog__shots">' +
       (shot
         ? '<figure class="feedback-dialog__shot" data-help="feedback.screenshot">' +
-          '<button type="button" class="feedback-dialog__thumb" data-fb-pic="shot" aria-label="Mark the screenshot" data-help="feedback.mark">' +
-          '<img class="js-fb-shot" alt="Screenshot of the screen" src="' + shot.url + '">' + PEN_SVG + '</button>' +
+          pictureHtml('shot', shot.url, 'The screenshot', 'js-fb-shot') +
           '<figcaption><label class="feedback-dialog__tick"><input type="checkbox" name="includeShot" checked> Include screenshot</label></figcaption></figure>'
         : '<p class="' + UI.hint + ' feedback-dialog__noshot">' + esc(shotError ? 'Couldn\'t capture the screen. You can attach a picture.' : 'No screenshot.') + '</p>') +
       '<div class="feedback-dialog__attached js-fb-attached"></div>' +
@@ -963,9 +976,8 @@ var FeedbackReport = (function () {
       var box = overlay.querySelector('.js-fb-attached');
       box.innerHTML = attached.map(function (pic, i) {
         return '<figure class="feedback-dialog__shot">' +
-          '<button type="button" class="feedback-dialog__thumb" data-fb-pic="' + i + '" aria-label="Mark attached picture ' + (i + 1) + '" data-help="feedback.mark">' +
-          '<img alt="Attached picture ' + (i + 1) + '" src="' + pic.url + '">' + PEN_SVG + '</button>' +
-          '<figcaption><button type="button" class="' + UI.button + ' ' + UI.quiet + ' ' + UI.small + '" data-fb-remove="' + i + '">Remove</button></figcaption></figure>';
+          pictureHtml(i, pic.url, 'Attached picture ' + (i + 1), '',
+            '<button type="button" class="' + UI.button + ' ' + UI.quiet + ' ' + UI.small + '" data-fb-remove="' + i + '">Remove</button>') + '</figure>';
       }).join('');
       attachBtn.disabled = imageCount() >= MAX_IMAGES;
     }
@@ -993,15 +1005,16 @@ var FeedbackReport = (function () {
       });
     }
     overlay.addEventListener('mousedown', function (ev) { if (ev.target === overlay) close(); });
-    function markOne(pic) {
+    /** Opens a picture to draw on. Earlier marks keep their own colours. */
+    function markOne(pic, color) {
       if (markView) return;
       var loading = pic.img ? Promise.resolve(pic.img) : loadPicture(pic.orig);
       loading.then(function (img) {
         pic.img = img;
-        return openMarkView(img, pic.strokes).then(function (strokes) {
+        return openMarkView(img, pic.strokes, color).then(function (strokes) {
           if (!overlay) return;
           pic.strokes = strokes;
-          pic.url = strokes.length ? flatten(img, strokes, markColor(overlay)) : pic.orig;
+          pic.url = strokes.length ? flatten(img, strokes) : pic.orig;
           if (pic === shot) {
             shotMarked = elementsUnder(strokes, img, ctx.view);
             overlay.querySelector('.js-fb-shot').src = pic.url;
@@ -1017,7 +1030,7 @@ var FeedbackReport = (function () {
       if (thumb) {
         var which = thumb.getAttribute('data-fb-pic');
         var pic = which === 'shot' ? shot : attached[Number(which)];
-        if (pic) markOne(pic);
+        if (pic) markOne(pic, thumb.getAttribute('data-fb-pen') === 'yellow' ? YELLOW : markColor(overlay));
       }
       var rm = ev.target.closest('[data-fb-remove]');
       if (rm) {
