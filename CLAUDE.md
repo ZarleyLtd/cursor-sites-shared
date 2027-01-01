@@ -9,7 +9,7 @@ These apps used to be built with Cursor. The shared patterns are now Claude skil
 - The canonical copy is `cursor-sites-shared/CLAUDE.md` in the public repo **ZarleyLtd/cursor-sites-shared**. `C:\CursorSites\CLAUDE.md` only imports it. Edit the repo copy, then commit and push, because Edison's cloud agent reads the pushed version.
 - The skills live in `cursor-sites-shared/skills/`. Every shared skill's name starts with `jp-` (for example `jp-user-account`), so typing `/jp` lists them all. Each `~/.claude/skills/<name>` folder on the owner's PC is a directory junction into that folder.
 - Paths such as `cursor-sites-shared/ui/...` or `FamilyTree/assets/...` in this file and the skills are relative to the **CursorSites root**: the folder that holds every app (`C:\CursorSites` locally, `..` from inside an app).
-- **Edison cloud runs:** when an Edison ticket runs Claude in GitHub Actions, the workflow rebuilds this layout. The app is checked out with `cursor-sites-shared`, FamilyTree, ierne-snooker, Edison and CrossGunsSnooker beside it, this file is copied to the parent folder, and the skills are installed. Other apps are not there. In those runs, change and commit only the app being worked on. If the ticket needs a change to shared code, say so in the summary instead.
+- **Edison cloud runs:** when an Edison ticket runs Claude in GitHub Actions, the workflow rebuilds this layout. The app is checked out with `cursor-sites-shared`, FamilyTree, ierne-snooker, Edison, CrossGunsSnooker, Alex and Stomper beside it, this file is copied to the parent folder, and the skills are installed. Other apps are not there. In those runs, change and commit only the app being worked on. If the ticket needs a change to shared code, say so in the summary instead. There is no Supabase access either: commit the migration or function code and list what the owner must apply or deploy before merging.
 
 ## Apps
 
@@ -22,6 +22,7 @@ These apps used to be built with Cursor. The shared patterns are now Claude skil
 | ierne-tennis | Tennis section: singles and doubles leagues, knockouts and ladders with set-by-set scores; forked from ierne-snooker |
 | Alex | Multi-club snooker and pool tournament app (`?club=`): clubs and accounts as in theGolfApp, competitions as in ierne-snooker |
 | FamilyTree | Family tree viewer/editor; reference app for contextual help and accounts |
+| Quizgame | QuizGame, a party game shown on a TV and played on phones (GitHub repo `quizgame`) |
 | Scrabble | Multiplayer Scrabble played through a shared link |
 | Splitify | AI bill-splitting app |
 | theConfessional | Bar-bill claims app (its share/portion claims must stay in step with Splitify's) |
