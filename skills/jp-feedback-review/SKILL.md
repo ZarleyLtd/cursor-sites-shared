@@ -112,6 +112,8 @@ Then commit the plan file (`git add` it, then `git commit -- docs/plans/feedback
 
 When the user asks to build feedback ("build the planned feedback", "what feedback is still open?", "build item 2"):
 
+Reports whose `plan_ref` is a GitHub issue link were made into tickets in Edison. Leave them to Edison, which marks them done when the ticket's pull request is merged, unless the user asks.
+
 1. **Find the open items** from the database, not from memory: `select plan_ref, count(*) … where status = 'planned' group by plan_ref`. Read those plans. If the user didn't say which item, or "item 1" could belong to more than one open plan, list the open items (plan date, item number and title, size, reporter and date) and ask.
 2. **Build each item as ordinary development**, following the item's Change, Files, Docs and Verify sections and the app's own rules (deploys, syncs, cache bump, tests). One item per commit where practical.
 3. **Name the item in the commit message**, for example `Progress counts only played matches (feedback-2026-12-08 item 1)`, so close mode can find it.
